@@ -71,6 +71,7 @@
     <li><strong>iPhone model.</strong> Recorded with each scan, to check that different iPhones read the same skin the same way.</li>
     <li><strong>Error reports.</strong> What went wrong, where in the app, and your app and iOS version. Never your photos, scores, routine or anything you typed.</li>
     <li><strong>Name and email.</strong> Only if you create an account with Sign in with Apple, to identify your account and restore your data on a new device. Apple may give us a private relay address instead of your real email.</li>
+    <li><strong>Weather (optional).</strong> If you turn on today's UV and humidity, your phone sends your approximate location to Apple Weather. It isn't sent to us or to Anthropic, and isn't stored with your account. The forecast is kept on your phone for the day.</li>
     <li><strong>An account identifier.</strong> Created by Firebase after you tell us you're 13 or older, to keep your data separate from everyone else's. Used only to run the app, never to contact or profile you, and never sent to Anthropic. Under 13, none is created.</li>
   </ul>
 
@@ -100,14 +101,14 @@
   <p>Your answers about your skin, your pregnancy or breastfeeding status, your allergies and your skin measurements are health information. Eolgul asks your permission before storing any of it, separately from the AI permission. If you say no, nothing about your skin or health is stored and you still get a basic routine. You can stop at any time in Settings under Your health information. We then delete it from our servers within 30 days and from any backups within 6 months; your routine stays. Our <a href="./health.html">Consumer Health Data Privacy Policy</a> explains this in full.</p>
 
   <h2>If you're 13 to 17</h2>
-  <p>Eolgul doesn't scan your face, doesn't send anything about you to Anthropic, and doesn't grade your routine. You build your own routine from our product list, and we point out products that may be too strong for your age. Your age range, the things you avoid and your routine are stored with your account like anyone else's, so you can delete them the same way.</p>
+  <p>Eolgul doesn't scan your face, doesn't send anything about you to Anthropic, and doesn't grade your routine. You build your own routine from our product list, and we point out products that may be too strong for your age. Your age range, the things you avoid and your routine are stored with your account like anyone else's, so you can delete them the same way. Weather is off unless you turn it on; if you do, your phone sends your approximate location to Apple Weather, not to us.</p>
 
   <h2>If you're under 13</h2>
   <p>Eolgul works as a checklist that stays on your phone. You add the products you already use, tick them off, and the app checks them for things to look at. The product list and the checks are inside the app, so nothing about you is sent to us, to Anthropic, or to anyone else, and there is no account. There is no account identifier either: Eolgul creates one only after you tell us you're 13 or older. On a phone that had one from before, it is deleted when the checklist starts. Once "under 13" is chosen on a phone, Eolgul remembers it there, so the app stays a checklist on that phone. Your checklist isn't backed up: deleting the app or changing phones deletes it, and Delete my checklist in Settings removes it at once.</p>
   <p>If an existing account changes its age range to under 13, its routine, ticks and the things it avoids move to the phone, and the account and everything stored with it on our servers is deleted. Anything already sent to Anthropic while the account was an adult's can't be recalled by us; Anthropic normally deletes it within 30 days.</p>
 
   <h2>Where your data is stored</h2>
-  <p>Your scores, answers, routines and account are stored with Google Firebase (Authentication and Cloud Firestore), encrypted at rest and scoped to your account. Analysis runs on Google Cloud Functions. Data is processed in the United States. Face photos and under-13 checklists are not stored on our servers.</p>
+  <p>Your scores, answers, routines and account are stored with Google Firebase (Authentication and Cloud Firestore), encrypted at rest and scoped to your account. Analysis runs on Google Cloud Functions. Data is processed in the United States. Face photos and under-13 checklists are not stored on our servers. If you turn on weather, Apple Weather receives your approximate location from your phone; we never receive or store it.</p>
 
   <h2>Improving the measurement</h2>
   <p>When you scan, we also keep the numbers the app measured (readings such as redness, tone, brightness and surface texture, per facial zone) in a separate set of measurement records. These records contain the numbers and a reference to the account they came from, so we can delete them when you delete your account. They never contain your photos, your name, your email, or anything you typed.</p>
@@ -123,7 +124,7 @@
   </ul>
 
   <h2>What we do not collect</h2>
-  <p>We do not collect your location, your contacts, your browsing history, your microphone, your other apps, or your activity outside Eolgul.</p>
+  <p>We do not collect your location (the optional weather sends an approximate one from your phone to Apple Weather, never to us), your contacts, your browsing history, your microphone, your other apps, or your activity outside Eolgul.</p>
 
   <h2>Your control and your rights</h2>
   <p>Face photos on your phone can be deleted from any scan, or cleared automatically with the setting in Settings. You can delete your account from Settings inside the app, or by emailing us. Deleting your account removes the photos on your phone at once, and your scores, answers, routines and measurement records from our servers within 30 days. We keep no shadow copies.</p>
