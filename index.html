@@ -1,149 +1,340 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Privacy Policy | Eolgul Labs</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eolgul: Build it. Grade it. Track your skin.</title>
+<meta name="description" content="Eolgul is a free iPhone app that builds a Korean skincare routine from your skin, your goals and what you react to. Your face photos never leave your phone.">
+<meta name="theme-color" content="#FFF4E2">
+<meta property="og:title" content="Eolgul: Build it. Grade it. Track your skin.">
+<meta property="og:description" content="A Korean skincare routine built from your skin, your goals and what you react to. Free on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://eolgullabs.com/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;display=swap">
 <style>
-  :root {
-    --mint: #4ECDC4; --mint-dark: #2AB7AD; --mint-light: #F0FDFB;
-    --bg: #F7F9FA; --card: #FFFFFF; --text: #1A2332; --text-mid: #3D4F63;
-    --text-soft: #8896A6; --border: rgba(0,0,0,0.06);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-  .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--mint); }
-  h1 { font-size: 30px; font-weight: 700; margin: 6px 0 2px; letter-spacing: -0.3px; }
-  .updated { font-size: 12px; color: var(--text-soft); margin-bottom: 28px; }
-  .principle {
-    background: var(--mint-light); border-radius: 16px; padding: 20px 22px; margin-bottom: 32px;
-  }
-  .principle .label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: var(--mint-dark); margin-bottom: 8px; }
-  .principle p { margin: 0 0 10px; font-size: 15px; font-weight: 500; color: var(--text); }
-  .principle p:last-child { margin-bottom: 0; }
-  h2 { font-size: 17px; font-weight: 600; margin: 32px 0 10px; }
-  h3 { font-size: 14.5px; font-weight: 600; margin: 20px 0 6px; }
-  p { font-size: 14.5px; color: var(--text-mid); margin: 0 0 14px; }
-  ul { margin: 0 0 14px; padding-left: 20px; }
-  li { font-size: 14.5px; color: var(--text-mid); margin-bottom: 6px; }
-  a { color: var(--mint-dark); }
-  .table-wrap { overflow-x: auto; margin: 0 0 18px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th { text-align: left; padding: 8px 10px 8px 0; color: var(--text-soft); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
-  td { padding: 10px 10px 10px 0; color: var(--text-mid); border-bottom: 1px solid var(--border); vertical-align: top; }
-  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-soft); }
+body{margin:0;background:#FFF4E2}
+a{color:inherit}
+.w{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;filter:blur(12px);transform:translateY(18px)}to{opacity:1;filter:blur(0);transform:none}}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+.tick{animation:tick 2.2s cubic-bezier(.2,.8,.2,1) .4s both;counter-reset:n var(--n)}
+.tick::after{content:counter(n)}
+@keyframes tick{from{--n:0}}
+.marq{display:flex;gap:36px;width:max-content;animation:marq 70s linear infinite}
+.marq.rev{animation-direction:reverse;animation-duration:84s}
+@keyframes marq{to{transform:translateX(-50%)}}
+.fade-x{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 38%}}
+@keyframes rv{from{transform:translateY(70px) rotate(3deg) scale(.94)}to{transform:none}}
+.dial{-webkit-appearance:none;appearance:none;width:96px;height:20px;background:transparent;margin:0;cursor:grab}
+.dial::-webkit-slider-runnable-track{height:1px;background:currentColor;opacity:.4}
+.dial::-moz-range-track{height:1px;background:currentColor;opacity:.4}
+.dial::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-8px;background:var(--orb);box-shadow:0 0 0 4px color-mix(in srgb,var(--orb) 30%,transparent)}
+.dial::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--orb)}
+.dialwrap:focus-within{outline:2px solid currentColor;outline-offset:2px}
+.orb-bob{animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.stars{background-image:radial-gradient(1.2px 1.2px at 12% 18%,#F3EBD3 50%,transparent 51%),radial-gradient(1px 1px at 31% 62%,#F3EBD3 50%,transparent 51%),radial-gradient(1.4px 1.4px at 47% 24%,#F3EBD3 50%,transparent 51%),radial-gradient(1px 1px at 63% 71%,#F3EBD3 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 33%,#F3EBD3 50%,transparent 51%),radial-gradient(1px 1px at 91% 58%,#F3EBD3 50%,transparent 51%),radial-gradient(1px 1px at 22% 84%,#F3EBD3 50%,transparent 51%),radial-gradient(1.3px 1.3px at 85% 88%,#F3EBD3 50%,transparent 51%);animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.w,.tick,.marq,.rv,.stars,.orb-bob{animation:none}}
+
+.iphone{aspect-ratio:300/636;box-sizing:border-box;padding:3.4%;border-radius:16%/7.6%;background:linear-gradient(160deg,#2A303B 0%,#0E1116 40%,#0E1116 70%,#262C36 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 50px 90px -30px rgba(20,28,45,.55),0 18px 36px -18px rgba(20,28,45,.35)}
+.iphone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:13%/6.1%;background:#F7F9FA}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:9px;font-weight:600;text-decoration:none}
+.badge img{display:block;height:50px;width:auto}
+.badge span{display:none}
+.badge.fb{background:#000;color:#fff;padding:0 20px;font-size:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.badge.fb span{display:inline}
+@media (max-width:560px){.navcta{display:none}}
+
+.zone{animation:zone 3s ease-in-out infinite}
+@keyframes zone{0%,100%{opacity:.25}20%{opacity:1}}
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:-4px;right:-4px;top:54%;height:2px;background:#C2410C;transform-origin:left;animation:strike .7s cubic-bezier(.6,0,.2,1) both;animation-delay:inherit}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nudge{animation:nudge .5s cubic-bezier(.3,1.6,.5,1)}
+.nudge2{animation:nudge2 .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nudge2{0%{transform:none}35%{transform:translateX(9px)}70%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes nudge{0%{transform:none}35%{transform:translateX(9px)}70%{transform:translateX(-2px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.zone,.strike::after,.nudge,.nudge2{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">EOLGUL LABS</div>
-  <h1>Privacy Policy</h1>
-  <div class="updated">Last updated December 2026</div>
+<div id="day" style="--navInk:#1A2332;--navBtnInk:#FBF8F3;--navBg:rgba(255,255,255,0.55);--navEdge:rgba(255,255,255,0.8);--orb:#F2B14A;--sunTint:rgba(246,190,92,0.6);--sunEdge:rgba(232,150,52,0.85);--sunHot:rgba(255,240,196,0.95);--sunDeep:rgba(214,132,36,0.5);--sunCast:rgba(246,190,92,0.4);--sunGlow:rgba(245,196,106,0.38); position: relative; overflow: clip; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1A2332; -webkit-font-smoothing: antialiased; background: linear-gradient(180deg, #FFF4E2 0%, #FFF4E2 19%, #EAF2F8 34%, #EAF2F8 45%, #ECE7F2 56%, #ECE7F2 70%, #7A769F 74.5%, #1C2638 78.5%, #1C2638 100%)">
 
-  <p><strong>Health information:</strong> see our <a href="./health.html">Consumer Health Data Privacy Policy</a>.</p>
-
-  <div class="principle">
-    <div class="label">THE SHORT VERSION</div>
-    <p>Your face photos never leave your phone. Your phone measures your skin itself, and only those measurements (numbers, not pictures) and your answers are sent to Anthropic's Claude to write your results, build your routine and grade it. The app asks your permission before anything is sent, and works without AI if you say no.</p>
-    <p>We ask your age range first. If you're under 18, nothing about you is sent to Anthropic and the app doesn't scan your face. If you're under 13, Eolgul is a checklist that stays on your phone: nothing about you is sent to us at all.</p>
-    <p>Weather is optional. If you turn it on, your phone sends an approximate location to Apple Weather, never to us.</p>
-    <p>Nobody trains AI on your data. We don't sell your data, show you ads, or track you across other apps.</p>
+  <div aria-hidden="true" style="position: sticky; top: 0; height: 0; z-index: 0; pointer-events: none">
+    <div id="sky" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; overflow: hidden">
+      <div id="sun" style="position: absolute; left: 8%; top: 74%; opacity: 0.9; width: 0; height: 0">
+        <div style="position: absolute; left: -250px; top: -250px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, var(--sunGlow) 0%, transparent 62%)"></div>
+        <div style="position: absolute; left: -34px; top: 40px; width: 96px; height: 30px; border-radius: 50%; background: var(--sunCast); filter: blur(14px)"></div>
+        <div class="orb-bob" style="position: absolute; left: -62px; top: -62px; width: 124px; height: 124px; border-radius: 50%; -webkit-backdrop-filter: blur(3px) saturate(1.5) brightness(1.06); backdrop-filter: blur(3px) saturate(1.5) brightness(1.06); background: radial-gradient(circle at 70% 76%, var(--sunHot) 0%, rgba(255,255,255,0) 44%), radial-gradient(circle at 50% 46%, var(--sunTint) 0%, var(--sunTint) 52%, var(--sunEdge) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55), inset 0 3px 5px rgba(255,255,255,0.85), inset 0 -16px 26px var(--sunDeep), inset 10px 0 22px rgba(255,255,255,0.18), 0 22px 44px -14px var(--sunDeep)">
+          <div style="position: absolute; left: 17%; top: 11%; width: 46%; height: 30%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0)); transform: rotate(-28deg); filter: blur(1.5px)"></div>
+          <div style="position: absolute; right: 16%; bottom: 13%; width: 20%; height: 9%; border-radius: 50%; background: rgba(255,255,255,0.6); transform: rotate(-32deg); filter: blur(2px)"></div>
+        </div>
+      </div>
+      <div id="moon" style="position: absolute; left: 14%; top: 84%; opacity: 0; width: 0; height: 0">
+        <div style="position: absolute; left: -230px; top: -230px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(200,214,245,0.16) 0%, transparent 62%)"></div>
+        <svg class="orb-bob" viewBox="-60 -60 120 120" style="position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; overflow: visible; filter: drop-shadow(0 14px 22px rgba(0,0,0,0.45)) drop-shadow(0 0 14px rgba(243,235,211,0.25))">
+          <defs>
+            <mask id="v5moon"><rect x="-60" y="-60" width="120" height="120" fill="#000"></rect><circle r="46" fill="#fff"></circle><circle cx="22" cy="-11" r="41" fill="#000"></circle></mask>
+            <linearGradient id="v5moonFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF4"></stop><stop offset="0.55" stop-color="#F3EBD3"></stop><stop offset="1" stop-color="#CFC7AE"></stop></linearGradient>
+          </defs>
+          <g mask="url(#v5moon)">
+            <rect x="-60" y="-60" width="120" height="120" fill="url(#v5moonFill)"></rect>
+            <path d="M-36 -24 A44 44 0 0 0 -14 40" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.75" style="filter: blur(2px)"></path>
+            <ellipse cx="-8" cy="38" rx="12" ry="4" fill="#FFFFFF" opacity="0.45" transform="rotate(-20 -8 38)" style="filter: blur(2px)"></ellipse>
+          </g>
+        </svg>
+      </div>
+    </div>
   </div>
 
-  <h2>Who we are</h2>
-  <p>Eolgul Labs ("we," "us") provides a cosmetic skincare guidance app for iOS. This policy explains what we collect, how we collect it, every use we make of it, and who else receives it.</p>
+  <div style="position: sticky; top: 16px; z-index: 10; padding: 16px 16px 0">
+    <nav style="max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 8px 8px 8px 16px; border-radius: 28px; color: var(--navInk); background: var(--navBg); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--navEdge), 0 8px 30px -12px rgba(26, 35, 50, 0.25); transition: color .5s, background-color .5s">
+      <a href="./" style="display: flex; align-items: center; gap: 9px; text-decoration: none">
+        <img src="assets/icon.png" alt="" style="width: 28px; height: 28px; border-radius: 7px">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-size: 20px">Eolgul</span>
+      </a>
+      <label class="dialwrap" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 2px 10px; border-radius: 14px; cursor: grab">
+        <svg viewBox="0 0 84 34" aria-hidden="true" style="width: 84px; height: 34px; overflow: visible">
+          <path d="M6 28 Q42 -14 78 28" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="1.5 4" stroke-linecap="round"></path>
+          <line x1="0" y1="28" x2="84" y2="28" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"></line>
+          <circle class="orbdot" cx="6" cy="28" r="9" style="fill: var(--orb)" opacity="0.25"></circle>
+          <circle class="orbdot" cx="6" cy="28" r="5" style="fill: var(--orb)"></circle>
+        </svg>
+        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; font-size: 18px; min-width: 86px" id="period">Morning</span>
+        <input type="range" min="0" max="1000" step="1" value="0" id="dial" aria-label="Time of day. Drag to move through the page." style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab">
+      </label>
+      <a class="navcta" href="https://apps.apple.com/us/app/eolgul-k-beauty-skin-routine/id6782205207" style="text-decoration: none; background: var(--navInk); color: var(--navBtnInk); border-radius: 999px; padding: 11px 18px; font-size: 14px; font-weight: 500; transition: color .5s, background-color .5s">Get the app</a>
+    </nav>
+  </div>
 
-  <h2>What we collect and why</h2>
-  <ul>
-    <li><strong>Your age range.</strong> For example 25–34, asked when you start. Used to choose products and how strong they are, and sent to Anthropic with your answers when your routine is built or graded. Under 18, it turns off scanning and the AI features. Under 13, it isn't sent to us at all (see "If you're under 13").</li>
-    <li><strong>Face photos (3 per scan).</strong> Taken with your camera after you allow it. Measured on your phone and kept there so you can look back at them; never uploaded to our servers or sent to Anthropic. You choose how long they're kept in Settings, and your first scan's photos are kept until you delete them. See "Face data" below.</li>
-    <li><strong>Skin measurements.</strong> Numbers such as redness, tone and brightness per area of the face, calculated on your phone. Used for your scores, sent to Anthropic to write your results, and saved to your account and our measurement records (see "Improving the measurement").</li>
-    <li><strong>Your answers about your skin.</strong> Skin type, goals, and how your skin reacts to products, from setup or Settings under Your skin. Used to build and grade your routine and sent to Anthropic with your measurements.</li>
-    <li><strong>Pregnancy or breastfeeding status (optional).</strong> Used to leave out products with ingredients commonly avoided during pregnancy and breastfeeding, and sent to Anthropic so the written routine respects it.</li>
-    <li><strong>Allergies and sensitivities (optional).</strong> Matched to the names ingredients are listed under, so products containing them are left out or flagged. Wording we don't recognise is sent to Anthropic to work out the ingredient names (never for under-18s).</li>
-    <li><strong>Your routine, the steps you check off, and its grades.</strong> Shown to you, tracked over time, and used for your progress calendar. When you ask for a grade, your routine's products and your answers are sent to Anthropic.</li>
-    <li><strong>Product photos (optional).</strong> Only if you use Capture my routine or Scan the bottle. Sent to Anthropic to read the product's name and ingredients. We keep the product we found, not the photo.</li>
-    <li><strong>Product names you type (optional).</strong> If a product isn't in our list and you choose Look it up, the name you typed is sent to Anthropic to find it.</li>
-    <li><strong>iPhone model.</strong> Recorded with each scan, to check that different iPhones read the same skin the same way.</li>
-    <li><strong>Error reports.</strong> What went wrong, where in the app, and your app and iOS version. Never your photos, scores, routine or anything you typed.</li>
-    <li><strong>Name and email.</strong> Only if you create an account with Sign in with Apple, to identify your account and restore your data on a new device. Apple may give us a private relay address instead of your real email.</li>
-    <li><strong>Weather (optional).</strong> If you turn on today's UV and humidity, your phone rounds your location to about 11 km and sends that approximate location to Apple Weather. It isn't sent to us or to Anthropic, and isn't stored with your account. The forecast is kept on your phone for the day. You can turn weather off in Settings under Weather on Home. It isn't offered under 13.</li>
-    <li><strong>An account identifier.</strong> Created by Firebase after you tell us you're 13 or older, to keep your data separate from everyone else's. Used only to run the app, never to contact or profile you, and never sent to Anthropic. Under 13, none is created.</li>
-  </ul>
+  <section style="position: relative; z-index: 1; padding: 0 20px">
+    <div style="max-width: 1000px; margin: 0 auto; padding: 88px 8px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px">
+      <img class="w" src="assets/icon.png" alt="The Eolgul app icon" style="width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 18px 40px -12px rgba(26,35,50,0.35)">
+      <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(50px, 8vw, 104px); line-height: 0.96; letter-spacing: -0.035em">
+        <span class="w" style="animation-delay: .05s">Build&#160;it.</span> <span class="w" style="animation-delay: .15s">Grade&#160;it.</span><br><span class="w" style="animation-delay: .28s; font-style: italic; color: #1E6F68">Track your skin.</span>
+      </h1>
+      <p class="w" style="margin: 0; font-size: 19px; line-height: 1.5; color: #2C3A4C; max-width: 520px; animation-delay: .4s">A Korean skincare routine built from your skin, your goals and what you react to.</p>
+      <div class="w" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; animation-delay: .5s">
+        <a class="badge" href="https://apps.apple.com/us/app/eolgul-k-beauty-skin-routine/id6782205207"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="150" height="50" onerror="this.parentNode.classList.add('fb');this.remove()"><span>Download on the App Store</span></a>
+        <span style="font-size: 13px; color: #2C3A4C">Free on iPhone</span>
+      </div>
+    </div>
+    <div style="margin: 56px auto 0; height: clamp(400px, 44vw, 560px); max-width: 1100px; display: flex; justify-content: center; align-items: flex-start; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent)">
+      <div style="transform: translate(18%, 70px) rotate(-8deg); z-index: 1"><div class="iphone" style="width: clamp(170px, 20vw, 260px)"><img src="assets/goals.jpg" alt="Choosing what to work on" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+      <div style="z-index: 2"><div class="iphone" style="width: clamp(200px, 23vw, 300px)"><img src="assets/morning.jpg" alt="Good morning on Eolgul's Home" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+      <div style="transform: translate(-18%, 70px) rotate(8deg); z-index: 1"><div class="iphone" style="width: clamp(170px, 20vw, 260px)"><img src="assets/night.jpg" alt="The evening routine" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+    </div>
+  </section>
 
-  <h2>Face data</h2>
-  <h3>What face data the app collects</h3>
-  <p>Eolgul takes three photos of your face for each scan: one from the front and one of each cheek. While you line up a photo, the phone finds your face in the camera view to check framing and angle, and in each photo it finds your eyes, nose and mouth so it knows where your forehead, nose, chin and cheeks are. This face detection uses Apple's and Google's on-device frameworks and runs entirely on your phone; the images are not sent to Apple or Google. From the five skin areas it then calculates skin measurements: numbers such as redness, tone, brightness and surface texture for each area.</p>
-  <h3>How it is used</h3>
-  <p>The face positions are used only on your phone, to place and check the five measurement areas in each photo. They are not saved to our servers, not sent to Anthropic or anyone else, and never used to recognise you, to identify you, or to create a facial-recognition or biometric template. The skin measurements produce your scores, are compared with your own earlier scans to show change, and are used to write your results and build your routine.</p>
-  <h3>Where it is stored and how long it is kept</h3>
-  <p>Face photos are stored only on your phone, in the app's private storage. They are never uploaded to our servers and never sent to Anthropic or any other third party. They are kept for the period you choose in Settings (30 days, 90 days, 1 year, or until you delete them; 1 year unless you change it), except your first scan's photos, which are kept as your starting point until you delete them. You can delete the photos from any scan at any time, and deleting your account or the app removes all of them.</p>
-  <p>Only the skin measurements leave your phone. They contain no images and no face positions, and cannot be turned back into a picture of your face. They are stored with Google Firebase in the United States, linked to your account, and kept until you delete your account, when they are removed within 30 days.</p>
-  <h3>Sharing</h3>
-  <p>Face photos and face positions are not shared with anyone. The skin measurements are sent to Anthropic, which writes your results (see "Sharing with Anthropic" below); Anthropic does not use them for training and normally deletes them within 30 days. We do not sell face data or share it with advertisers, data brokers or anyone else.</p>
+  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 24px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
+      <div class="tick" style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; --n: 196"></div>
+      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">K-beauty products in the catalog, every ingredient list checked by hand.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
+      <div class="tick" style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; --n: 5"></div>
+      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">zones of your face, measured by your phone itself.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
+      <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px">0</div>
+      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">face photos that leave your phone.</p>
+    </div>
+  </section>
 
-  <h2>Sharing with Anthropic</h2>
-  <p>Eolgul's written results, routines, grades and product look-ups are produced by an AI model, and we do not run one ourselves. They are produced by the Claude API of <strong>Anthropic PBC</strong>, over an encrypted connection.</p>
-  <h3>What Anthropic receives</h3>
-  <p>Your skin measurements, your age range, your answers, your pregnancy or breastfeeding status, your allergies, your routine's products when you ask for a grade, and product photos or names you choose to look up.</p>
-  <h3>What Anthropic does not receive</h3>
-  <p>Your face photos, your name, your email, your account identifier, and your device identifier are never sent.</p>
-  <h3>What Anthropic does with it</h3>
-  <p>Under Anthropic's commercial terms, which govern our use of their API, what we send is <strong>not used to train their models</strong>. Anthropic deletes it within 30 days, unless it has to keep something longer to enforce its usage policy or because the law requires it. Anthropic processes it on our behalf only, as a service provider; we don't give them the right to sell it, advertise from it, or train on it. Anthropic's own privacy documentation is at <a href="https://privacy.claude.com">privacy.claude.com</a>.</p>
-  <h3>Your permission</h3>
-  <p>Before anything is sent, Eolgul shows you what is sent and asks you to allow or decline. If you decline, nothing is sent: your routine is built from your answers using our own fixed rules, and you can allow AI later in Settings. The same explanation is in Settings under How Eolgul uses AI.</p>
+  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #8A5E12; font-variant-numeric: tabular-nums">07:02<span style="flex: 1; height: 1px; background: rgba(138,94,18,0.3)"></span>MORNING</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Today's UV, turned into what to do.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Home opens on your morning: the routine for today, what you logged this week, and today's sun from Apple Weather.</p>
+      </div>
+      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/morning.jpg" alt="Good morning on Home" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+  </section>
 
-  <h2>Your health information</h2>
-  <p>Your answers about your skin, your pregnancy or breastfeeding status, your allergies and your skin measurements are health information. Eolgul asks your permission before storing any of it, separately from the AI permission. If you say no, nothing about your skin or health is stored and you still get a basic routine. You can stop at any time in Settings under Your health information. We then delete it from our servers within 30 days and from any backups within 6 months; your routine stays. Our <a href="./health.html">Consumer Health Data Privacy Policy</a> explains this in full.</p>
+  <section aria-label="Brands in the catalog" style="position: relative; z-index: 1; padding: 56px 0 72px">
+    <p style="margin: 0 0 28px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #5A6B7E">IN THE CATALOG</p>
+    <div class="fade-x" style="overflow: hidden; display: flex; flex-direction: column; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -0.02em; line-height: 1.15; color: #1A2332; white-space: nowrap">
+      <div class="marq"><span>Anua</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Beauty of Joseon</span><span aria-hidden="true" style="opacity: .35">·</span><span>COSRX</span><span aria-hidden="true" style="opacity: .35">·</span><span>Round Lab</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">numbuzin</span><span aria-hidden="true" style="opacity: .35">·</span><span>SKIN1004</span><span aria-hidden="true" style="opacity: .35">·</span><span>AESTURA</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">celimax</span><span aria-hidden="true" style="opacity: .35">·</span><span>medicube</span><span aria-hidden="true" style="opacity: .35">·</span><span>Torriden</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Purito Seoul</span><span aria-hidden="true" style="opacity: .35">·</span><span>Isntree</span><span aria-hidden="true" style="opacity: .35">·</span><span>mixsoon</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">goodal</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Anua</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Beauty of Joseon</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">COSRX</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Round Lab</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">numbuzin</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">SKIN1004</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">AESTURA</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">celimax</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">medicube</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Torriden</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Purito Seoul</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Isntree</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">mixsoon</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">goodal</span><span aria-hidden="true" style="opacity: .35">·</span></div>
+      <div class="marq rev" style="color: #2F5F8A"><span>innisfree</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Abib</span><span aria-hidden="true" style="opacity: .35">·</span><span>Dr.G</span><span aria-hidden="true" style="opacity: .35">·</span><span>MEDIHEAL</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Pyunkang Yul</span><span aria-hidden="true" style="opacity: .35">·</span><span>Dear, Klairs</span><span aria-hidden="true" style="opacity: .35">·</span><span>beplain</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">ILLIYOON</span><span aria-hidden="true" style="opacity: .35">·</span><span>Benton</span><span aria-hidden="true" style="opacity: .35">·</span><span>SOME BY MI</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">ma:nyo</span><span aria-hidden="true" style="opacity: .35">·</span><span>TIRTIR</span><span aria-hidden="true" style="opacity: .35">·</span><span>REJURAN</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">MEDI-PEEL</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">innisfree</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Abib</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Dr.G</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">MEDIHEAL</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Pyunkang Yul</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Dear, Klairs</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">beplain</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">ILLIYOON</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Benton</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">SOME BY MI</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">ma:nyo</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">TIRTIR</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">REJURAN</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">MEDI-PEEL</span><span aria-hidden="true" style="opacity: .35">·</span></div>
+    </div>
+  </section>
 
-  <h2>If you're 13 to 17</h2>
-  <p>Eolgul doesn't scan your face, doesn't send anything about you to Anthropic, and doesn't grade your routine. You build your own routine from our product list, and we point out products that may be too strong for your age. Your age range, the things you avoid and your routine are stored with your account like anyone else's, so you can delete them the same way. Weather is off unless you turn it on; if you do, your phone sends your approximate location to Apple Weather, not to us.</p>
+  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
+      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/grade.jpg" alt="A graded routine with the one change that helps most" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #2F5F8A; font-variant-numeric: tabular-nums">12:40<span style="flex: 1; height: 1px; background: rgba(47,95,138,0.3)"></span>AFTERNOON</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Grade the routine you already own.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Add your products and see what's working, what's holding it back, and the one change that would help most.</p>
+      </div>
+  </section>
 
-  <h2>If you're under 13</h2>
-  <p>Eolgul works as a checklist that stays on your phone. You add the products you already use, tick them off, and the app checks them for things to look at. The product list and the checks are inside the app, so nothing about you is sent to us, to Anthropic, or to anyone else, and there is no account. There is no account identifier either: Eolgul creates one only after you tell us you're 13 or older. On a phone that had one from before, it is deleted when the checklist starts. Once "under 13" is chosen on a phone, Eolgul remembers it there, so the app stays a checklist on that phone. Your checklist isn't backed up: deleting the app or changing phones deletes it, and Delete my checklist in Settings removes it at once.</p>
-  <p>If an existing account changes its age range to under 13, its routine, ticks and the things it avoids move to the phone, and the account and everything stored with it on our servers is deleted. Anything already sent to Anthropic while the account was an adult's can't be recalled by us; Anthropic normally deletes it within 30 days.</p>
+  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #5E4A86; font-variant-numeric: tabular-nums">17:50<span style="flex: 1; height: 1px; background: rgba(94,74,134,0.3)"></span>DUSK</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Built around your skin, in under a minute.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Your skin type, what you avoid, pregnancy and breastfeeding: every product is checked against your answers before it's in your routine.</p>
+      </div>
+      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/build.jpg" alt="Eolgul building a routine" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+  </section>
 
-  <h2>Where your data is stored</h2>
-  <p>Your scores, answers, routines and account are stored with Google Firebase (Authentication and Cloud Firestore), encrypted at rest and scoped to your account. Analysis runs on Google Cloud Functions. Data is processed in the United States. Face photos and under-13 checklists are not stored on our servers. If you turn on weather, Apple Weather receives your approximate location from your phone; we never receive or store it.</p>
+  <section style="position: relative; z-index: 1; padding: 40px 0 0">
+    
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1A2332; max-width: 1100px; margin: 0 auto; padding: 0 24px">
 
-  <h2>Improving the measurement</h2>
-  <p>When you scan, we also keep the numbers the app measured (readings such as redness, tone, brightness and surface texture, per facial zone) in a separate set of measurement records. These records contain the numbers and a reference to the account they came from, so we can delete them when you delete your account. They never contain your photos, your name, your email, or anything you typed.</p>
-  <p>We keep them because a skin scanner that cannot tell people apart would look, from the inside, exactly like one that works. Comparing readings across many different faces is the only way to know the difference, and it is what lets us correct the measurement when it is wrong.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; margin-bottom: 44px">
+    <h2 style="flex: 1 1 420px; margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em">What we promise,<br><span style="font-style: italic; color: #5E4A86">and what we won't do.</span></h2>
+    <p style="flex: 1 1 320px; margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 420px">A skincare app asks for a lot: your face, your health, your trust. Here is exactly what Eolgul does with each of them.</p>
+  </div>
 
-  <h2>What we never do</h2>
-  <ul>
-    <li>We never upload your face photos.</li>
-    <li>We never sell your data.</li>
-    <li>We never share your data with advertisers, data brokers, or affiliates.</li>
-    <li>We never use your data to train AI models, ours or anyone else's, and neither does Anthropic.</li>
-    <li>We include no advertising, no analytics, and no tracking software. We do not use a crash-reporting service.</li>
-  </ul>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px">
 
-  <h2>What we do not collect</h2>
-  <p>We do not collect your location (the optional weather sends an approximate one from your phone to Apple Weather, never to us), your contacts, your browsing history, your microphone, your other apps, or your activity outside Eolgul.</p>
+  <div style="flex: 2 1 560px; min-width: 0; background: #1C2638; color: #E8EDF2; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08)">
+    <div style="flex: 1 1 280px; min-width: 0">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #8FD6CB">ON DEVICE</span>
+      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 40px; line-height: 1.04; letter-spacing: -0.03em; color: #F3EBD3">Your face stays on your phone.</h3>
+      <p style="margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: #C3CCD8; max-width: 380px">Your phone measures five zones of your face itself, and the app asks before anything is sent. Say no and you still get a routine, built by our own fixed rules.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; border-top: 1px solid rgba(232,237,242,0.14); padding-top: 20px">
+        <div>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #8FD6CB">STAYS ON IT</span>
+          <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #E8EDF2">Your face photos<br>Under-13 checklists</p>
+        </div>
+        <div>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #B9C4E6">SENT, IF YOU AGREE</span>
+          <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #E8EDF2">Skin measurements<br>Your answers</p>
+        </div>
+      </div>
+    </div>
+    <svg viewBox="0 0 180 300" role="img" aria-label="A phone measuring five zones of a face" style="flex: 0 0 150px; width: 150px; height: 250px; margin: 0 auto">
+      <rect x="6" y="4" width="168" height="292" rx="30" fill="none" stroke="#3A4763" stroke-width="2"></rect>
+      <ellipse cx="90" cy="140" rx="48" ry="64" fill="none" stroke="#8FD6CB" stroke-width="1.5" stroke-dasharray="3 5"></ellipse>
+      <circle class="zone" cx="90" cy="98" r="6" fill="#F5C46A"></circle>
+      <circle class="zone" cx="66" cy="140" r="6" fill="#F2A7B8" style="animation-delay: .6s"></circle>
+      <circle class="zone" cx="114" cy="140" r="6" fill="#C3B0F0" style="animation-delay: 1.2s"></circle>
+      <circle class="zone" cx="90" cy="150" r="6" fill="#A9CBF0" style="animation-delay: 1.8s"></circle>
+      <circle class="zone" cx="90" cy="186" r="6" fill="#7FD3C4" style="animation-delay: 2.4s"></circle>
+      <text x="90" y="252" text-anchor="middle" font-size="10" letter-spacing="1.5" fill="#9AA6BC" font-family="-apple-system, sans-serif">NUMBERS, NOT PHOTOS</text>
+    </svg>
+  </div>
 
-  <h2>Your control and your rights</h2>
-  <p>Face photos on your phone can be deleted from any scan, or cleared automatically with the setting in Settings. You can delete your account from Settings inside the app, or by emailing us. Deleting your account removes the photos on your phone at once, and your scores, answers, routines and measurement records from our servers within 30 days. We keep no shadow copies.</p>
-  <p>You can use Eolgul before creating an account. What you enter is still stored, under an anonymous account. To delete it, create an account and use Delete account, or email us.</p>
-  <p>Depending on where you live you may have rights to access, correct, export, or delete your personal data, for example under the GDPR in the EU and UK or the CCPA in California. Exercise them in the app or by emailing us.</p>
+  <div style="flex: 1 1 300px; min-width: 0; background: #FFF4E2; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 22px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #8A5E12">WHAT WE NEVER DO</span>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em">
+      <span><span class="strike" style="animation-delay: .2s">Show you ads</span></span>
+      <span><span class="strike" style="animation-delay: .5s">Sell your data</span></span>
+      <span><span class="strike" style="animation-delay: .8s">Train AI on you</span></span>
+      <span><span class="strike" style="animation-delay: 1.1s">Track you across apps</span></span>
+    </div>
+    <p style="margin: auto 0 0; padding-top: 18px; border-top: 1px solid rgba(138,94,18,0.2); font-size: 14px; line-height: 1.55; color: #5C4A2A">What we send to Anthropic's Claude to write your results isn't used to train their models, and is deleted within 30 days.</p>
+  </div>
 
-  <h2>Children</h2>
-  <p>Eolgul doesn't collect personal data from children under 13. Under 13, the app is a checklist that stays on the phone (see "If you're under 13"). If you believe a child has given us data anyway, contact us and we'll delete it.</p>
+  <div style="flex: 1 1 300px; min-width: 0; background: #EAF2F8; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #2F5F8A">UNDER 18</span>
+    <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 32px; line-height: 1.06; letter-spacing: -0.03em">Careful with younger skin.</h3>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4F63">We ask your age range first. Under 18, Eolgul doesn't scan your face or send anything about you to AI. Under 13, it's a checklist that never leaves the phone.</p>
+  </div>
 
-  <h2>Changes to this policy</h2>
-  <p>If we change how we handle your data we will tell you in the app before the change takes effect. If we change what is sent to Anthropic, we will ask for your permission again. We will not change our retention or use commitments retroactively without giving you the chance to delete your data first.</p>
+  <div style="flex: 2 1 560px; min-width: 0; background: rgba(255,255,255,0.72); border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; box-shadow: inset 0 0 0 1px rgba(94,74,134,0.1)">
+    <div style="flex: 1 1 300px; min-width: 0">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #5E4A86">HOW WE RANK</span>
+      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 40px; line-height: 1.04; letter-spacing: -0.03em">Never ranked by commission.</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4F63; max-width: 400px">Some products link to the shops that sell them, and we may earn a commission, said plainly beside the link. You buy from the shop. Your routine is ordered by fit to your skin, and nothing else.</p>
+    </div>
+    <div style="flex: 1 1 260px; min-width: 0; background: #F4F0F9; border-radius: 20px; padding: 10px 22px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(94,74,134,0.14)">
+        <span style="font-size: 14px; color: #3D4F63">Sort by commission</span>
+        <button id="tryit" aria-pressed="false" aria-label="Sort by commission, not available" style="all: unset; cursor: pointer; width: 52px; height: 30px; border-radius: 999px; background: #D9D3E4; position: relative; flex: none">
+          <span id="knob" style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18); display: block"></span>
+        </button>
+      </div>
+      <p style="margin: 0; padding: 14px 0; font-size: 14px; line-height: 1.5; color: #5E4A86; min-height: 21px" id="note" aria-live="polite">Try it.</p>
+    </div>
+  </div>
 
-  <h2>Contact</h2>
-  <p>Questions about your privacy or this policy? Email <a href="mailto:daniel_h_cha@proton.me">daniel_h_cha@proton.me</a>. We read every message and reply within 45 days, usually much sooner.</p>
-
-  <div class="footer">
-    &copy; 2026 Eolgul Labs. <a href="./support.html">Support</a>
   </div>
 </div>
+
+  </section>
+
+  <div aria-hidden="true" style="height: clamp(260px, 30vw, 420px)"></div>
+
+  <div class="stars" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 21%; z-index: 0; pointer-events: none"></div>
+
+  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
+      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/night.jpg" alt="The evening routine, where some steps take turns" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #B9C4E6; font-variant-numeric: tabular-nums">22:30<span style="flex: 1; height: 1px; background: rgba(185,196,230,0.3)"></span>NIGHT</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #F3EBD3">Some steps take turns.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C3CCD8; max-width: 440px">Two products that shouldn't share a night never land on the same one. The app tells you which goes tonight.</p>
+      </div>
+  </section>
+
+  <footer style="position: relative; z-index: 1; color: #C3CCD8; overflow: hidden">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.03em; color: #F3EBD3">Same time <span style="font-style: italic; color: #8FD6CB">tomorrow.</span></h2>
+      <a class="badge" href="https://apps.apple.com/us/app/eolgul-k-beauty-skin-routine/id6782205207"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" width="150" height="50" onerror="this.parentNode.classList.add('fb');this.remove()"><span>Download on the App Store</span></a>
+      <div style="margin-top: 56px; width: 100%; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; font-size: 13px; border-top: 1px solid rgba(195, 204, 216, 0.18); padding-top: 24px">
+        <span>Eolgul Labs · Built by Daniel Cha · Not medical advice</span>
+        <span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="mailto:daniel@eolgullabs.com" style="color: #F3EBD3">daniel@eolgullabs.com</a><a href="https://www.tiktok.com/@eolgul.labs" style="color: #F3EBD3">TikTok @eolgul.labs</a><a href="./privacy.html">Privacy</a><a href="./health.html">Washington health data</a><a href="./support.html">Support</a></span>
+      </div>
+    </div>
+    <div aria-hidden="true" style="text-align: center; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 22vw; line-height: 0.8; letter-spacing: -0.06em; color: #243149; white-space: nowrap; margin-top: 24px; transform: translateY(16%)">Eolgul</div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var day=document.getElementById('day'), sky=document.getElementById('sky'), sun=document.getElementById('sun'), moon=document.getElementById('moon');
+  var period=document.getElementById('period'), dial=document.getElementById('dial'), dots=document.querySelectorAll('.orbdot');
+  var last='';
+  function cl(x){return Math.max(0,Math.min(1,x));}
+  // c = where the middle of the screen sits in the page (0 top, 1 bottom), measured from the sky layer
+  // itself, so the sun and moon always agree with the sky behind them. NIGHT matches the page gradient.
+  var NIGHT=0.765;
+  function frame(){
+    var r=day.getBoundingClientRect(), k=sky.getBoundingClientRect();
+    var still=!r.height||k.height>r.height*0.6;   // nothing to scroll (print): sun rests in the hero, moon in the night
+    var c=still?0:(k.top-r.top+k.height/2)/r.height, c0=still?0:(k.height/2)/r.height;
+    var key=still+'|'+c.toFixed(4)+'|'+c0.toFixed(3);
+    if(key!==last){ last=key;
+      var u=still?0:cl((c-c0)/(NIGHT-0.02-c0)), v=still?0:cl((c-NIGHT)/(1-c0-NIGHT)), p=still?0:cl((c-c0)/(1-2*c0));
+      var night=!still&&c>NIGHT, warm=u>0.7, w=night?v:u, s=day.style;
+      sun.style.left=still?'84%':(8+84*u).toFixed(2)+'%';
+      sun.style.top=still?'4%':(74-58*Math.sin(Math.PI*u)).toFixed(2)+'%';
+      sun.style.opacity=(u>0.9?Math.max(0,(1-u)/0.1):0.9).toFixed(2);
+      moon.style.left=still?'82%':(14+74*v).toFixed(2)+'%';
+      moon.style.top=still?'84.5%':(84-44*Math.sin(Math.PI*v/2)).toFixed(2)+'%';
+      moon.style.opacity=still?'1':Math.min(1,v*3).toFixed(2);
+      // amber glass by day, deepening to ember as it sets
+      s.setProperty('--sunTint',warm?'rgba(236,132,62,0.62)':'rgba(246,190,92,0.6)');
+      s.setProperty('--sunEdge',warm?'rgba(214,96,44,0.85)':'rgba(232,150,52,0.85)');
+      s.setProperty('--sunHot',warm?'rgba(255,214,150,0.95)':'rgba(255,240,196,0.95)');
+      s.setProperty('--sunDeep',warm?'rgba(190,78,30,0.55)':'rgba(214,132,36,0.5)');
+      s.setProperty('--sunCast',warm?'rgba(236,132,62,0.35)':'rgba(246,190,92,0.4)');
+      s.setProperty('--sunGlow',warm?'rgba(226,121,60,0.3)':'rgba(245,196,106,0.38)');
+      s.setProperty('--navInk',night?'#F3EBD3':'#1A2332');
+      s.setProperty('--navBtnInk',night?'#1C2638':'#FBF8F3');
+      s.setProperty('--navBg',night?'rgba(28,38,56,0.55)':'rgba(255,255,255,0.55)');
+      s.setProperty('--navEdge',night?'rgba(243,235,211,0.18)':'rgba(255,255,255,0.8)');
+      s.setProperty('--orb',night?'#F3EBD3':(warm?'#E0793C':'#F2B14A'));
+      var ox=(6+72*w).toFixed(1), oy=((1-w)*(1-w)*28+2*(1-w)*w*-14+w*w*28).toFixed(1);
+      for(var i=0;i<dots.length;i++){dots[i].setAttribute('cx',ox);dots[i].setAttribute('cy',oy);}
+      var name=still||c<0.33?'Morning':c<0.56?'Afternoon':c<NIGHT?'Dusk':'Night';
+      if(period.textContent!==name) period.textContent=name;
+      if(document.activeElement!==dial) dial.value=Math.round(p*1000);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  dial.addEventListener('input',function(){ var e=document.scrollingElement||document.documentElement; e.scrollTop=(dial.value/1000)*(e.scrollHeight-e.clientHeight); });
+  // the switch that refuses to turn on
+  var tries=0, notes=['Try it.','Not an option.','Still not an option.','It isn’t wired to anything. On purpose.'], knob=document.getElementById('knob'), note=document.getElementById('note');
+  document.getElementById('tryit').addEventListener('click',function(){ tries++; knob.className=tries%2?'nudge':'nudge2'; note.textContent=notes[Math.min(tries,notes.length-1)]; });
+})();
+</script>
 </body>
 </html>
