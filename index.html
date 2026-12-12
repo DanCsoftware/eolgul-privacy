@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eolgul: Build it. Grade it. Track your skin.</title>
-<meta name="description" content="Eolgul is a free iPhone app that builds a Korean skincare routine from your skin, your goals and what you react to. Your face photos never leave your phone.">
+<title>Eolgul: Track your skin, week by week</title>
+<meta name="description" content="Eolgul is a free iPhone app for tracking your skin, week by week. One face scan, about a minute, and a Korean skincare routine built around it. Your face photos stay on your phone.">
 <meta name="theme-color" content="#FFF4E2">
 <!-- Commission Factory site ownership check: keep this line, they may re-check -->
 <meta name="commission-factory-verification" content="afc2cf22dca549d3bdba16ce1a72901c" />
-<meta property="og:title" content="Eolgul: Build it. Grade it. Track your skin.">
-<meta property="og:description" content="A Korean skincare routine built from your skin, your goals and what you react to. Free on iPhone.">
+<meta property="og:title" content="Eolgul: Track your skin, week by week">
+<meta property="og:description" content="One face scan, about a minute, and a routine built around it. Free on iPhone.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://eolgullabs.com/assets/icon.png">
 <link rel="icon" type="image/png" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&amp;display=swap">
 <style>
 body{margin:0;background:#FFF4E2}
 a{color:inherit}
@@ -85,10 +85,117 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
 .seg[aria-pressed="true"]{background:#F3EBD3;color:#1C2638}.seg[aria-pressed="false"]{background:transparent;color:#C3CCD8}
 .age[aria-pressed="true"]{background:#1A2332;color:#fff}.age[aria-pressed="false"]{background:transparent;color:#2F5F8A}
 .feat.on .fs{background:#1E6F68;color:#fff}.feat.off .fs{background:rgba(47,95,138,.1);color:#2F5F8A}.feat.off .fn{opacity:.55}
+
+/* ---- v6 (1.5 look) ---- */
+h1,h2{font-optical-sizing:auto}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:3px;color:#5A6B7E;margin-bottom:2px}
+section.dark .eyebrow,[data-sky="night"] .eyebrow{color:#9FB3D9}
+.hero{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:72px 24px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;min-height:min(78vh,760px);box-sizing:border-box}
+.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.hero-stage{flex:1 1 320px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint{margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:17px;color:#8A7A66}
+.stage{position:relative;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stage.big{width:min(380px,80vw);height:min(408px,86vw)}
+.rou{width:100%;height:100%}.rou svg{width:100%;height:100%;display:block;overflow:visible}
+.hero-text{position:relative;z-index:2}.hero-stage{position:relative;z-index:1}
+.stage.mid{width:min(320px,74vw);height:min(370px,85vw)}
+.buddy{width:100%;height:100%}
+.buddy svg{width:100%;height:100%;overflow:visible;display:block}
+.stage:focus-visible{outline:2px solid #1B9384;outline-offset:6px;border-radius:24px}
+.wears{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:72px 24px 88px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'text stage' 'chips stage';align-items:center;column-gap:64px;row-gap:24px}
+.wears-text{grid-area:text;display:flex;flex-direction:column;gap:20px;align-self:end}
+.wears-stage{grid-area:stage;display:flex;flex-direction:column;align-items:center;gap:10px}
+.wears .chips{grid-area:chips;align-self:start}
+@media (max-width:760px){.wears{grid-template-columns:minmax(0,1fr);grid-template-areas:'text' 'stage' 'chips'}.wears .stage.mid{width:min(240px,62vw);height:min(280px,72vw)}}
+.caption{margin:0;min-height:48px;max-width:300px;text-align:center;font-size:15px;line-height:1.5;color:#3D4F63}
+.caption b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:22px;color:#1A2332;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
+.chip{border:0;margin:0;font:inherit;font-size:14px;font-weight:600;color:#3D4F63;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(26,35,50,.10),0 4px 14px -8px rgba(26,35,50,.25);padding:11px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:#1A2332;color:#fff;box-shadow:0 6px 16px -8px rgba(26,35,50,.5)}
+.chip[aria-pressed="true"].faded{background:#4A5568}
+.chip:focus-visible{outline:2px solid #1B9384;outline-offset:2px}
+.strip{position:relative;z-index:1;padding:72px 0 64px}
+.strip-head{max-width:1160px;margin:0 auto 28px;padding:0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap}
+.rail{list-style:none;margin:0;padding:8px max(24px,calc((100vw - 1112px)/2)) 24px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(24px,calc((100vw - 1112px)/2));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:0 0 auto;scroll-snap-align:start}
+.ia-rail{justify-content:center}
+.ia{width:clamp(220px,26vw,290px);display:flex;flex-direction:column;gap:8px}
+.ia h3{margin:14px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:-.02em;color:#1A2332}
+.ia p{margin:0;font-size:15px;line-height:1.5;color:#3D4F63}
+.clipphone.mini{width:100%;flex:none;margin:0;border-radius:30px}
+@media (max-width:980px){.ia-rail{justify-content:flex-start}}
+.rail:focus-visible{outline:2px solid #1B9384;outline-offset:-2px}
+.chapter{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 24px;display:flex;flex-wrap:wrap;gap:44px 88px;align-items:center}
+.chapter.flip{flex-wrap:wrap-reverse}
+.ch-text{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.clipphone{flex:0 1 300px;margin:0 auto;width:min(300px,74vw);aspect-ratio:420/854;border-radius:34px;overflow:hidden;background:#EDE6DA;box-shadow:0 0 0 1px rgba(26,35,50,.06),0 50px 90px -34px rgba(20,28,45,.5),0 18px 36px -18px rgba(20,28,45,.3);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.clipphone video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.counters{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px 24px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.counters>div{border-top:1px solid rgba(26,35,50,.16);padding-top:20px}
+.counters .num{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:64px;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.counters p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#3D4F63}
+@media (prefers-reduced-motion:reduce){.rv{animation:none}}
+
+.never{margin:0 0 40px}
+.nv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.nv{background:rgba(255,250,242,.96);border-radius:26px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 40px -30px rgba(40,30,70,.45)}
+.nv-art{width:100%;height:auto;display:block;margin-bottom:6px;overflow:visible}
+.nv h4{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:-.02em;color:#1A2332}
+.nv-line{margin:0;font-size:15px;line-height:1.5;color:#3D4F63}
+.nv-pulse{opacity:0}
+.nv-ad{opacity:0}
+.nv-tag{opacity:0}
+.nv-gate{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+.nv-p{opacity:0}.nv-drop{opacity:0}
+.nv-out rect{transform-box:fill-box;transform-origin:left center}
+.nv-th{fill:none;stroke:#9AA4B2;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.nv.go .nv-ad{animation:nvAd 2s cubic-bezier(.3,.7,.3,1) both}
+.nv.go[data-k="ads"] .nv-pulse{animation:nvPulse 2s both;--at:38%}
+@keyframes nvAd{0%{transform:translateX(232px);opacity:0}12%{opacity:1}38%{transform:translateX(143px)}44%{transform:translateX(147px) scaleX(.92)}66%{transform:translateX(186px) rotate(9deg);opacity:1}100%{transform:translateX(240px) rotate(16deg);opacity:0}}
+@keyframes nvPulse{0%,34%{opacity:0}42%{opacity:1}100%{opacity:0}}
+.nv.go .nv-tag{animation:nvTag 2.2s cubic-bezier(.3,.7,.3,1) both}
+.nv.go[data-k="sell"] .nv-pulse{animation:nvPulse 2.2s both}
+@keyframes nvTag{0%{transform:translate(-50px,-40px) rotate(-24deg);opacity:0}14%{opacity:1}38%{transform:translate(30px,26px) rotate(12deg)}46%{transform:translate(24px,30px) rotate(-8deg);opacity:1}100%{transform:translate(6px,130px) rotate(-46deg);opacity:0}}
+.nv.go .p1{animation:nvP 2.4s both}.nv.go .p2{animation:nvP 2.4s .18s both}.nv.go .p3{animation:nvP 2.4s .36s both}
+@keyframes nvP{0%{transform:translate(56px,70px);opacity:0}6%{opacity:1}30%{transform:translate(96px,70px);opacity:1}34%{transform:translate(104px,70px);opacity:0}100%{transform:translate(104px,70px);opacity:0}}
+.nv.go .nv-out rect{animation:nvOut 2.4s both}.nv.go .nv-out rect:nth-child(2){animation-delay:.12s}.nv.go .nv-out rect:nth-child(3){animation-delay:.24s}
+@keyframes nvOut{0%,38%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+.nv.go .nv-gate{animation:nvGate 2.4s both}
+@keyframes nvGate{0%,52%{transform:scaleX(0)}62%{transform:scaleX(1.12)}68%,100%{transform:scaleX(1)}}
+.nv.go .nv-drop{animation:nvDrop 2.4s both}
+@keyframes nvDrop{0%,48%{transform:translateY(0);opacity:0}54%{opacity:1}66%{transform:translateY(9px)}74%{transform:translateY(1px)}82%{transform:translateY(5px);opacity:1}100%{transform:translateY(3px);opacity:0}}
+.nv.go .nv-th{animation:nvTh 2.4s ease-in-out both}
+.nv.go .nv-th:nth-of-type(2){animation-delay:.1s}.nv.go .nv-th:nth-of-type(3){animation-delay:.2s}.nv.go .nv-th:nth-of-type(4){animation-delay:.3s}
+.nv.go[data-k="track"] .nv-pulse{animation:nvPulse 2.4s both}
+.nv.go .nv-apps{animation:nvApps 2.4s both}
+@keyframes nvTh{0%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:.12}50%{stroke-dashoffset:.16;opacity:1}100%{stroke-dashoffset:.6;opacity:.45}}
+@keyframes nvApps{0%,45%{opacity:1}100%{opacity:.45}}
+.nv.done .nv-apps{opacity:.45}.nv.done .nv-th{stroke-dashoffset:.6;opacity:.45}.nv.done .nv-gate{transform:scaleX(1)}.nv.done .nv-out rect{transform:scaleX(1)}
+@media (max-width:600px){.nv{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start;padding:16px 16px 16px 12px}.nv-art{grid-row:1/3;align-self:center;margin:0}.nv h4{font-size:22px}.nv-line{min-height:0;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.nv.go *{animation:none!important}}
+
+.cmp{flex:0 1 330px;margin:0 auto;width:min(330px,84vw);box-sizing:border-box;background:#FBF8F3;border-radius:32px;padding:20px 18px 18px;box-shadow:0 0 0 1px rgba(26,35,50,.06),0 50px 90px -34px rgba(20,28,45,.45),0 18px 36px -18px rgba(20,28,45,.25);display:flex;flex-direction:column;gap:10px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.cmp-top{display:flex;align-items:center;gap:10px}
+.cmp-back{font-size:24px;line-height:1;color:#7A8596}
+.cmp-title{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:-.02em;color:#1A2332}
+.cmp-chart{width:100%;height:auto;display:block;background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(26,35,50,.06)}
+.cmp-pts circle{transition:r .35s cubic-bezier(.3,1.6,.5,1)}
+.cmp-note{margin:0;font-size:12px;line-height:1.45;color:#5A6B7E}
+.cmp-rows{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;min-height:182px}
+.cmp-rows li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:11px 14px;box-shadow:inset 0 0 0 1px rgba(26,35,50,.06);animation:cmpIn .45s cubic-bezier(.3,.8,.3,1) both}
+.cmp-rows .ic{width:30px;height:30px;border-radius:9px;flex:none;background:linear-gradient(135deg,#EAF2F8,#E3F2EE);display:grid;place-items:center;font-size:11px;font-weight:700;color:#3D4F63}
+.cmp-rows .tx{flex:1;min-width:0;font-size:14px;font-weight:600;color:#1A2332;line-height:1.25}
+.cmp-rows .tx small{display:block;font-weight:400;font-size:12px;color:#5A6B7E}
+.cmp-rows .v{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:500;color:#1A2332;font-variant-numeric:tabular-nums}
+.cmp-ex{font-size:10px;font-weight:600;letter-spacing:2.5px;color:#9AA4B2;text-align:center}
+@keyframes cmpIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cmp-rows li{animation:none}}
 </style>
 </head>
 <body>
-<div id="day" style="--navInk:#1A2332;--navBtnInk:#FBF8F3;--navBg:rgba(255,255,255,0.55);--navEdge:rgba(255,255,255,0.8);--orb:#F2B14A;--sunTint:rgba(246,190,92,0.6);--sunEdge:rgba(232,150,52,0.85);--sunHot:rgba(255,240,196,0.95);--sunDeep:rgba(214,132,36,0.5);--sunCast:rgba(246,190,92,0.4);--sunGlow:rgba(245,196,106,0.38); position: relative; overflow: clip; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1A2332; -webkit-font-smoothing: antialiased; background: linear-gradient(180deg, #FFF4E2 0%, #FFF4E2 19%, #EAF2F8 34%, #EAF2F8 45%, #ECE7F2 56%, #ECE7F2 70%, #7A769F 74.5%, #1C2638 78.5%, #1C2638 100%)">
+<div id="day" style="--navInk:#1A2332;--navBtnInk:#FBF8F3;--navBg:rgba(255,255,255,0.55);--navEdge:rgba(255,255,255,0.8);--orb:#F2B14A;--sunTint:rgba(246,190,92,0.6);--sunEdge:rgba(232,150,52,0.85);--sunHot:rgba(255,240,196,0.95);--sunDeep:rgba(214,132,36,0.5);--sunCast:rgba(246,190,92,0.4);--sunGlow:rgba(245,196,106,0.38);--accent:#1B9384; position: relative; overflow: clip; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1A2332; -webkit-font-smoothing: antialiased; background: #FFF4E2">
 
   <div aria-hidden="true" style="position: sticky; top: 0; height: 0; z-index: 0; pointer-events: none">
     <div id="sky" style="position: absolute; left: 0; right: 0; top: 0; height: 100vh; overflow: hidden">
@@ -137,50 +244,90 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
     </nav>
   </div>
 
-  <section style="position: relative; z-index: 1; padding: 0 20px">
-    <div style="max-width: 1000px; margin: 0 auto; padding: 88px 8px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px">
-      <img class="w" src="assets/icon.png" alt="The Eolgul app icon" style="width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 18px 40px -12px rgba(26,35,50,0.35)">
-      <h1 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(50px, 8vw, 104px); line-height: 0.96; letter-spacing: -0.035em">
-        <span class="w" style="animation-delay: .05s">Build&#160;it.</span> <span class="w" style="animation-delay: .15s">Grade&#160;it.</span><br><span class="w" style="animation-delay: .28s; font-style: italic; color: #1E6F68">Track your skin.</span>
-      </h1>
-      <p class="w" style="margin: 0; font-size: 19px; line-height: 1.5; color: #2C3A4C; max-width: 520px; animation-delay: .4s">A Korean skincare routine built from your skin, your goals and what you react to.</p>
-      <div class="w" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; animation-delay: .5s">
+  <section data-sky="morning" class="hero">
+    <div class="hero-text">
+      <h1 class="w" style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(52px, 7.6vw, 104px); line-height: 0.96">Track your skin,<br><span style="color: var(--accent)">week by week.</span></h1>
+      <p class="w" style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #3D4F63; max-width: 470px; animation-delay: .12s">One face scan, about a minute, and a routine built around it.</p>
+      <div class="w" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; animation-delay: .22s">
         <a class="badge" href="https://apps.apple.com/us/app/eolgul-k-beauty-skin-routine/id6782205207"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="150" height="50" onerror="this.parentNode.classList.add('fb');this.remove()"><span>Download on the App Store</span></a>
-        <span style="font-size: 13px; color: #2C3A4C">Free on iPhone</span>
+        <span style="font-size: 13px; color: #3D4F63">Free on iPhone</span>
       </div>
     </div>
-    <div style="margin: 56px auto 0; height: clamp(400px, 44vw, 560px); max-width: 1100px; display: flex; justify-content: center; align-items: flex-start; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent)">
-      <div style="transform: translate(18%, 70px) rotate(-8deg); z-index: 1"><div class="iphone" style="width: clamp(170px, 20vw, 260px)"><img src="assets/goals.jpg" alt="Choosing what to work on" width="708" height="1534" loading="lazy" decoding="async"></div></div>
-      <div style="z-index: 2"><div class="iphone" style="width: clamp(200px, 23vw, 300px)"><img src="assets/morning.jpg" alt="Good morning on Eolgul's Home" width="708" height="1534" loading="lazy" decoding="async"></div></div>
-      <div style="transform: translate(-18%, 70px) rotate(8deg); z-index: 1"><div class="iphone" style="width: clamp(170px, 20vw, 260px)"><img src="assets/night.jpg" alt="The evening routine" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+    <div class="hero-stage">
+      <div class="stage big"><div class="rou" id="rou-hero" role="img" aria-label="Eolgul's little guide, a white pearl with five coloured dots. Tap to say hi."></div></div>
+      <p class="hint">A little shy. Say hi.</p>
     </div>
   </section>
 
-  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 24px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
-      <div class="tick" style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; --n: 196"></div>
-      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">K-beauty products in the catalog, every ingredient list checked by hand.</p>
+  <section data-sky="morning" class="wears">
+    <div class="wears-text">
+      <span class="eyebrow" style="color: #8A5E12">MEET YOUR GUIDE</span>
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(40px, 5vw, 66px); line-height: 1">Your guide wears<br>what <span style="color: var(--accent)">bothers</span> you.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4F63; max-width: 430px">In the app, your guide is the face. Each concern you pick leaves its own mark, newest brightest. It comes from what you tell the app, never from a scan. Try up to three.</p>
     </div>
-    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
-      <div class="tick" style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; --n: 5"></div>
-      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">zones of your face, measured by your phone itself.</p>
-    </div>
-    <div style="border-top: 1px solid rgba(26, 35, 50, 0.16); padding-top: 22px">
-      <div style="font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 72px; line-height: 1; letter-spacing: -2px">0</div>
-      <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #3D4F63">face photos that leave your phone.</p>
+    <div class="chips" role="group" aria-label="Concerns"><button class="chip" data-mark="shine" data-desc="A glint on your forehead and nose." aria-pressed="false">Shine</button><button class="chip" data-mark="dry" data-desc="Paler cheeks, and a little shiver." aria-pressed="false">Dryness</button><button class="chip" data-mark="redness" data-desc="A warm glow on both cheeks." aria-pressed="false">Redness</button><button class="chip" data-mark="spots" data-desc="An amber ring where they sit." aria-pressed="false">Dark spots</button><button class="chip" data-mark="acne" data-desc="Rings on the forehead and chin, and a glance down." aria-pressed="false">Breakouts</button><button class="chip" data-mark="lines" data-desc="A lilac ring on the forehead. A glance up." aria-pressed="false">Fine lines</button><button class="chip" data-mark="firm" data-desc="The outline firms up. A squeeze and a spring." aria-pressed="false">Firmness</button><button class="chip" data-mark="pores" data-desc="A dotted ring across the T-zone." aria-pressed="false">Pores</button><button class="chip" data-mark="texture" data-desc="A dotted ring on each cheek." aria-pressed="false">Texture</button><button class="chip" data-mark="dull" data-desc="A sheen passes over, then a soft warm glow stays." aria-pressed="false">Dullness</button></div>
+    <div class="wears-stage">
+      <div class="stage mid"><div class="buddy" id="buddy-wears" role="img" aria-label="Eolgul's little guide, wearing the concerns you pick"></div></div>
+      <p class="caption" id="wears-caption" aria-live="polite">Pick a concern.</p>
     </div>
   </section>
 
-  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
-      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #8A5E12; font-variant-numeric: tabular-nums">07:02<span style="flex: 1; height: 1px; background: rgba(138,94,18,0.3)"></span>MORNING</span>
-        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Today's UV, turned into what to do.</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Home opens on your morning: the routine for today, what you logged this week, and today's sun from Apple Weather.</p>
+  <section data-sky="day" class="chapter">
+      <div class="ch-text">
+        <span class="eyebrow">EVERY MORNING</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; color: #1A2332">Know today's <span style="color: var(--accent)">sun.</span></h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4F63; max-width: 440px">Today's UV and your routine sit together on Home, turned into one simple step. Uses your approximate location, sent only to Apple Weather.</p>
       </div>
-      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/morning.jpg" alt="Good morning on Home" width="708" height="1534" loading="lazy" decoding="async"></div></div>
+      <div class="clipphone rv"><video src="assets/clip-home.mp4" poster="assets/clip-home.jpg" muted loop playsinline preload="none" aria-label="Eolgul's Home screen with today's sun and your first scan"></video></div>
   </section>
 
-  <section aria-label="Brands in the catalog" style="position: relative; z-index: 1; padding: 56px 0 72px">
+  <section data-sky="day" class="counters">
+    <div><div class="tick num" style="--n: 1"></div><p>scan a week, about a minute.</p></div>
+    <div><div class="tick num" style="--n: 5"></div><p>zones of your face, measured on your phone.</p></div>
+    <div><div class="num">0&#8211;100</div><p>the same scale, every time.</p></div>
+    <div><div class="num">0</div><p>face photos that leave your phone.</p></div>
+  </section>
+
+  <section data-sky="day" class="strip" aria-label="The guide in the app">
+    <div class="strip-head">
+      <div><span class="eyebrow">IN THE APP</span>
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(36px, 4.4vw, 56px); line-height: 1">Always a little<br><span style="color: var(--accent)">alive.</span></h2></div>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4F63; max-width: 400px">Straight from the app, nothing staged. Your guide greets you, wears what you tell it, and walks you through every scan.</p>
+    </div>
+    <ul class="rail ia-rail" tabindex="0"><li class="ia"><div class="clipphone mini"><video src="assets/rou-hello.mp4" poster="assets/rou-hello.jpg" muted loop playsinline preload="none" aria-label="The guide drawing in on the welcome screen"></video></div><h3>Hello, dot by dot.</h3><p>Drawn in on the welcome screen, one dot at a time.</p></li><li class="ia"><div class="clipphone mini"><video src="assets/rou-wears.mp4" poster="assets/rou-wears.jpg" muted loop playsinline preload="none" aria-label="The guide wearing skin-type answers during setup"></video></div><h3>Your answers, worn.</h3><p>Oily, dry or combination: each answer shows up in the zone it belongs to.</p></li><li class="ia"><div class="clipphone mini"><video src="assets/rou-turns.mp4" poster="assets/rou-turns.jpg" muted loop playsinline preload="none" aria-label="The guide turning before a scan"></video></div><h3>Front, left, right.</h3><p>A slow turn before your scan shows the three views it takes.</p></li></ul>
+  </section>
+
+  <section data-sky="day" class="chapter flip">
+      <div class="clipphone rv"><video src="assets/clip-prep.mp4" poster="assets/clip-prep.jpg" muted loop playsinline preload="none" aria-label="The steps before a scan"></video></div>
+      <div class="ch-text">
+        <span class="eyebrow">ONCE A WEEK</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; color: #1A2332">About a <span style="color: var(--accent)">minute,</span><br>once a week.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4F63; max-width: 440px">Bare skin, glasses off, hair back, face the light. Then three photos, and your phone measures five zones of your face on the same 0 to 100 scale every time.</p>
+      </div>
+  </section>
+
+  <section data-sky="dusk" class="chapter">
+      <div class="ch-text">
+        <span class="eyebrow">EVERY SCAN AFTER THE FIRST</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; color: #1A2332">Side by <span style="color: var(--accent)">side,</span><br>every week.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4F63; max-width: 440px">Each scan sits beside your first one. Anything inside the grey band, your first scan plus or minus 4, counts as about the same, so an ordinary day doesn't read as change.</p>
+      </div>
+      <div class="cmp rv" aria-label="Example: weekly scans plotted against your first scan, inside a grey band of plus or minus 4" role="img">
+        <div class="cmp-top"><span class="cmp-back" aria-hidden="true">&#8249;</span><span class="cmp-title">Week by week</span></div>
+        <svg viewBox="0 0 300 150" class="cmp-chart" aria-hidden="true">
+          <rect x="14" y="51.25" width="272" height="44" rx="6" fill="#E9EBEE"/>
+          <line x1="14" y1="73.25" x2="286" y2="73.25" stroke="#CDD2D8" stroke-width="1" stroke-dasharray="3 4"/>
+          <polyline class="cmp-line" fill="none" stroke="#1B9384" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points=""/>
+          <g class="cmp-pts"></g>
+          <g class="cmp-wk" font-family="-apple-system,Segoe UI,Arial" font-size="10" fill="#7A8596" text-anchor="middle"></g>
+        </svg>
+        <p class="cmp-note">The grey band is your first scan, plus or minus 4. Inside it counts as about the same.</p>
+        <ul class="cmp-rows"></ul>
+        <span class="cmp-ex">EXAMPLE VALUES</span>
+      </div>
+  </section>
+
+  <section data-sky="dusk" aria-label="Brands in the catalog" style="position: relative; z-index: 1; padding: 56px 0 72px">
     <p style="margin: 0 0 28px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #5A6B7E">IN THE CATALOG</p>
     <div class="fade-x" style="overflow: hidden; display: flex; flex-direction: column; gap: 14px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); letter-spacing: -0.02em; line-height: 1.15; color: #1A2332; white-space: nowrap">
       <div class="marq"><span>Anua</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Beauty of Joseon</span><span aria-hidden="true" style="opacity: .35">·</span><span>COSRX</span><span aria-hidden="true" style="opacity: .35">·</span><span>Round Lab</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">numbuzin</span><span aria-hidden="true" style="opacity: .35">·</span><span>SKIN1004</span><span aria-hidden="true" style="opacity: .35">·</span><span>AESTURA</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">celimax</span><span aria-hidden="true" style="opacity: .35">·</span><span>medicube</span><span aria-hidden="true" style="opacity: .35">·</span><span>Torriden</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">Purito Seoul</span><span aria-hidden="true" style="opacity: .35">·</span><span>Isntree</span><span aria-hidden="true" style="opacity: .35">·</span><span>mixsoon</span><span aria-hidden="true" style="opacity: .35">·</span><span style="font-style: italic">goodal</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Anua</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Beauty of Joseon</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">COSRX</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Round Lab</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">numbuzin</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">SKIN1004</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">AESTURA</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">celimax</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">medicube</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Torriden</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">Purito Seoul</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">Isntree</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true">mixsoon</span><span aria-hidden="true" style="opacity: .35">·</span><span aria-hidden="true" style="font-style: italic">goodal</span><span aria-hidden="true" style="opacity: .35">·</span></div>
@@ -188,30 +335,57 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
     </div>
   </section>
 
-  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
-      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/grade.jpg" alt="A graded routine with the one change that helps most" width="708" height="1534" loading="lazy" decoding="async"></div></div>
-      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #2F5F8A; font-variant-numeric: tabular-nums">12:40<span style="flex: 1; height: 1px; background: rgba(47,95,138,0.3)"></span>AFTERNOON</span>
-        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Grade the routine you already own.</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Add your products and see what's working, what's holding it back, and the one change that would help most.</p>
-      </div>
-  </section>
-
-  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
-      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #5E4A86; font-variant-numeric: tabular-nums">17:50<span style="flex: 1; height: 1px; background: rgba(94,74,134,0.3)"></span>DUSK</span>
-        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #1A2332">Built around your skin, in under a minute.</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 440px">Your skin type, what you avoid, pregnancy and breastfeeding: every product is checked against your answers before it's in your routine.</p>
-      </div>
-      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/build.jpg" alt="Eolgul building a routine" width="708" height="1534" loading="lazy" decoding="async"></div></div>
-  </section>
-
-  <section style="position: relative; z-index: 1; padding: 40px 0 0">
+  <section data-sky="dusk" style="position: relative; z-index: 1; padding: 64px 0 40px">
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1A2332; max-width: 1100px; margin: 0 auto; padding: 0 20px; box-sizing: border-box">
 
   <div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; margin-bottom: 40px">
-    <h2 style="flex: 1 1 380px; margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em">What we promise,<br><span style="font-style: italic; color: #5E4A86">and what we won't do.</span></h2>
-    <p style="flex: 1 1 300px; margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 420px">A skincare app asks for a lot: your face, your health, your trust. Try each one below.</p>
+    <h2 style="flex: 1 1 380px; margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em">What we promise,<br><span style="font-style: italic; color: #5E4A86">and what we won't do.</span></h2>
+    <p style="flex: 1 1 300px; margin: 0; font-size: 17px; line-height: 1.55; color: #3D4F63; max-width: 420px">A skincare app asks for a lot: your face, your health, your trust. Here’s how we treat it.</p>
+  </div>
+
+
+  <!-- What we never do: four tiles, each one tries and fails -->
+  <div class="never">
+    <h3 style="margin: 0 0 18px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.03em">Four things we’ll <span style="color: #5E4A86">never</span> do.</h3>
+    <div class="nv-grid"><div class="nv" data-k="ads">
+      <svg viewBox="0 0 220 140" class="nv-art" aria-hidden="true"><rect x="78" y="10" width="64" height="120" rx="13" fill="#fff" stroke="rgba(26,35,50,.16)" stroke-width="1.5"/>
+<rect x="89" y="24" width="42" height="6" rx="3" fill="#E4E9EF"/><rect x="89" y="35" width="28" height="5" rx="2.5" fill="#EEF1F5"/>
+<ellipse cx="110" cy="72" rx="15" ry="18" fill="#fff" stroke="#5BBFB3" stroke-width="2.4"/>
+<circle cx="110" cy="62" r="2.6" fill="#EAB04B"/><circle cx="110" cy="71" r="2.6" fill="#2AA694"/><circle cx="103" cy="77" r="2.6" fill="#E8889A"/><circle cx="117" cy="77" r="2.6" fill="#A98BE6"/><circle cx="110" cy="84" r="2.6" fill="#6FA6E2"/>
+<rect x="89" y="104" width="42" height="13" rx="6.5" fill="#5BBFB3" opacity=".85"/>
+<rect class="nv-pulse" x="78" y="10" width="64" height="120" rx="13" fill="none" stroke="#1B9384" stroke-width="3"/>
+<g transform="translate(0 52)"><g class="nv-ad"><rect x="0" y="0" width="54" height="24" rx="6" fill="#F5C46A"/><text x="27" y="16" text-anchor="middle" font-size="11" font-weight="700" font-family="-apple-system,Segoe UI,Arial" fill="#7A4A00">AD</text></g></g></svg>
+      <h4>No ads.</h4>
+      <p class="nv-line">There’s no ad space anywhere in Eolgul.</p>
+    </div><div class="nv" data-k="sell">
+      <svg viewBox="0 0 220 140" class="nv-art" aria-hidden="true"><circle cx="110" cy="72" r="38" fill="#fff" stroke="rgba(26,35,50,.16)" stroke-width="1.5"/>
+<circle cx="110" cy="53" r="5" fill="#EAB04B"/><circle cx="128.05" cy="66.11" r="5" fill="#A98BE6"/><circle cx="121.21" cy="87.39" r="5" fill="#6FA6E2"/><circle cx="98.79" cy="87.39" r="5" fill="#E8889A"/><circle cx="91.95" cy="66.11" r="5" fill="#2AA694"/>
+<circle class="nv-pulse" cx="110" cy="72" r="38" fill="none" stroke="#1B9384" stroke-width="3"/>
+<g transform="translate(140 100)"><rect x="0" y="5" width="15" height="12" rx="3" fill="#1A2332"/><path d="M3.5 5.5V3a4 4 0 0 1 8 0v2.5" fill="none" stroke="#1A2332" stroke-width="2"/></g>
+<g transform="translate(36 22)"><g class="nv-tag"><line x1="0" y1="-40" x2="0" y2="0" stroke="#9AA4B2" stroke-width="1.2"/><path d="M-12 0h24l0 18l-12 9l-12 -9z" fill="#F2A7B8"/><text x="0" y="16" text-anchor="middle" font-size="12" font-weight="700" font-family="-apple-system,Segoe UI,Arial" fill="#7A2236">$</text></g></g></svg>
+      <h4>Not for sale.</h4>
+      <p class="nv-line">Your answers are encrypted and used only for your routine.</p>
+    </div><div class="nv" data-k="train">
+      <svg viewBox="0 0 220 140" class="nv-art" aria-hidden="true"><rect x="14" y="56" width="40" height="6" rx="3" fill="#E8889A"/><rect x="14" y="67" width="30" height="6" rx="3" fill="#EAB04B"/><rect x="14" y="78" width="36" height="6" rx="3" fill="#6FA6E2"/>
+<rect x="84" y="50" width="52" height="40" rx="11" fill="#1A2332"/><text x="110" y="74" text-anchor="middle" font-size="10" font-weight="600" font-family="-apple-system,Segoe UI,Arial" fill="#F3EBD3">Claude</text>
+<rect x="160" y="46" width="46" height="48" rx="9" fill="#fff" stroke="rgba(26,35,50,.16)" stroke-width="1.5"/>
+<g class="nv-out"><rect x="168" y="56" width="30" height="4" rx="2" fill="#5BBFB3"/><rect x="168" y="66" width="22" height="4" rx="2" fill="#C7D3DE"/><rect x="168" y="76" width="27" height="4" rx="2" fill="#C7D3DE"/></g>
+<line x1="110" y1="92" x2="110" y2="122" stroke="#9AA4B2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="110" y="134" text-anchor="middle" font-size="9" font-family="-apple-system,Segoe UI,Arial" fill="#7A8596">model training</text>
+<line class="nv-gate" x1="96" y1="106" x2="124" y2="106" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>
+<circle class="nv-p p1" cx="0" cy="0" r="3.4" fill="#E8889A"/><circle class="nv-p p2" cx="0" cy="0" r="3.4" fill="#EAB04B"/><circle class="nv-p p3" cx="0" cy="0" r="3.4" fill="#6FA6E2"/>
+<circle class="nv-drop" cx="110" cy="92" r="3.4" fill="#A98BE6"/></svg>
+      <h4>Not for training.</h4>
+      <p class="nv-line">What Claude reads to write your results isn’t used to train their models, and is deleted within 30 days.</p>
+    </div><div class="nv" data-k="track">
+      <svg viewBox="0 0 220 140" class="nv-art" aria-hidden="true"><rect x="90" y="20" width="40" height="100" rx="10" fill="#fff" stroke="rgba(26,35,50,.16)" stroke-width="1.5"/>
+<ellipse cx="110" cy="66" rx="10" ry="12" fill="#fff" stroke="#5BBFB3" stroke-width="2"/>
+<rect class="nv-pulse" x="90" y="20" width="40" height="100" rx="10" fill="none" stroke="#1B9384" stroke-width="3"/>
+<g class="nv-apps"><rect x="16" y="16" width="26" height="26" rx="7" fill="#C7D3DE"/><rect x="16" y="98" width="26" height="26" rx="7" fill="#D9CFE9"/><rect x="178" y="16" width="26" height="26" rx="7" fill="#F2D3B0"/><rect x="178" y="98" width="26" height="26" rx="7" fill="#C9E4DE"/></g>
+<path class="nv-th" pathLength="1" d="M42 32 C62 34 72 44 90 52"/><path class="nv-th" pathLength="1" d="M42 110 C62 108 72 98 90 88"/><path class="nv-th" pathLength="1" d="M178 32 C158 34 148 44 130 52"/><path class="nv-th" pathLength="1" d="M178 110 C158 108 148 98 130 88"/></svg>
+      <h4>No tracking.</h4>
+      <p class="nv-line">Nothing follows you across other apps and websites.</p>
+    </div></div>
   </div>
 
   <div style="display: flex; flex-wrap: wrap; gap: 16px">
@@ -220,7 +394,7 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
   <div style="flex: 2 1 560px; min-width: 0; background: #1C2638; color: #E8EDF2; border-radius: 28px; padding: clamp(26px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08)">
     <div style="flex: 1 1 260px; min-width: 0">
       <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #8FD6CB">ON DEVICE</span>
-      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(32px, 4vw, 40px); line-height: 1.04; letter-spacing: -0.03em; color: #F3EBD3">Your face stays on your phone.</h3>
+      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(32px, 4vw, 40px); line-height: 1.04; letter-spacing: -0.03em; color: #F3EBD3">Your face stays on your phone.</h3>
       <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #C3CCD8; max-width: 360px">Your phone measures your skin itself. Only numbers like these leave it, and only after you say yes. Say no and you still get a routine.</p>
       <div style="display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(232,237,242,0.08); box-shadow: inset 0 0 0 1px rgba(232,237,242,0.12)">
         <button id="pm-photo" class="seg" aria-pressed="true" style="cursor: pointer; padding: 10px 16px; min-height: 24px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .3s, color .3s">On your phone</button>
@@ -272,22 +446,10 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
     </div>
   </div>
 
-  <!-- 2. What we never do: struck through as it scrolls in -->
-  <div style="flex: 1 1 300px; min-width: 0; background: #FFF4E2; border-radius: 28px; padding: clamp(26px, 4vw, 40px); display: flex; flex-direction: column; gap: 22px">
-    <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #8A5E12">WHAT WE NEVER DO</span>
-    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(26px, 3vw, 30px); line-height: 1.18; letter-spacing: -0.02em">
-      <li><span class="st">Show you ads</span></li>
-      <li><span class="st">Sell your data</span></li>
-      <li><span class="st">Train AI on you</span></li>
-      <li><span class="st">Track you across apps</span></li>
-    </ul>
-    <p style="margin: auto 0 0; padding-top: 18px; border-top: 1px solid rgba(138,94,18,0.2); font-size: 14px; line-height: 1.55; color: #5C4A2A">What we send to Anthropic's Claude to write your results isn't used to train their models, and is deleted within 30 days.</p>
-  </div>
-
   <!-- 3. Age: pick a range and see what changes -->
   <div style="flex: 1 1 320px; min-width: 0; background: #EAF2F8; border-radius: 28px; padding: clamp(26px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #2F5F8A">YOUR AGE CHANGES THE APP</span>
-    <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(28px, 3.4vw, 32px); line-height: 1.06; letter-spacing: -0.03em">Careful with younger skin.</h3>
+    <h3 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 32px); line-height: 1.06; letter-spacing: -0.03em">Careful with younger skin.</h3>
     <div role="group" aria-label="Age range" style="display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.7); box-shadow: inset 0 0 0 1px rgba(47,95,138,0.12)">
       <button class="age" data-age="0" aria-pressed="false" style="cursor: pointer; flex: 1; text-align: center; padding: 10px 6px; min-height: 24px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .3s, color .3s">Under 13</button><button class="age" data-age="1" aria-pressed="false" style="cursor: pointer; flex: 1; text-align: center; padding: 10px 6px; min-height: 24px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .3s, color .3s">13 to 17</button><button class="age" data-age="2" aria-pressed="true" style="cursor: pointer; flex: 1; text-align: center; padding: 10px 6px; min-height: 24px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .3s, color .3s">18+</button>
     </div>
@@ -301,7 +463,7 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
   <div style="flex: 2 1 520px; min-width: 0; background: #FBFAFD; border-radius: 28px; padding: clamp(26px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 26px 48px; align-items: center; box-shadow: inset 0 0 0 1px rgba(94,74,134,0.1)">
     <div style="flex: 1 1 280px; min-width: 0">
       <span style="font-size: 11px; font-weight: 600; letter-spacing: 3px; color: #5E4A86">HOW WE RANK</span>
-      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(32px, 4vw, 40px); line-height: 1.04; letter-spacing: -0.03em">Never ranked by commission.</h3>
+      <h3 style="margin: 14px 0 12px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(32px, 4vw, 40px); line-height: 1.04; letter-spacing: -0.03em">Never ranked by commission.</h3>
       <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4F63; max-width: 400px">Some products link to the shops that sell them, and we may earn a commission, said plainly beside the link. Your routine is ordered by fit to your skin, and nothing else.</p>
     </div>
     <div style="flex: 1 1 240px; min-width: 0; background: #F4F0F9; border-radius: 20px; padding: 10px 22px">
@@ -311,7 +473,7 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
           <span id="knob" style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.18); display: block"></span>
         </button>
       </div>
-      <p aria-live="polite" style="margin: 0; padding: 14px 0; font-size: 14px; line-height: 1.5; color: #5E4A86; min-height: 21px" id="note">Try it.</p>
+      <p aria-live="polite" style="margin: 0; padding: 14px 0; font-size: 14px; line-height: 1.5; color: #5E4A86; min-height: 21px" id="note">Not an option.</p>
     </div>
   </div>
 
@@ -319,22 +481,21 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
 </div>
   </section>
 
-  <div aria-hidden="true" style="height: clamp(260px, 30vw, 420px)"></div>
+  <div class="stars" aria-hidden="true" id="stars" style="position: absolute; left: 0; right: 0; bottom: 0; height: 20%; z-index: 0; pointer-events: none"></div>
 
-  <div class="stars" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 21%; z-index: 0; pointer-events: none"></div>
-
-  <section style="position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
-      <div class="rv" style="flex: 0 1 300px; margin: 0 auto"><div class="iphone" style="width: min(300px, 72vw)"><img src="assets/night.jpg" alt="The evening routine, where some steps take turns" width="708" height="1534" loading="lazy" decoding="async"></div></div>
-      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-        <span style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #B9C4E6; font-variant-numeric: tabular-nums">22:30<span style="flex: 1; height: 1px; background: rgba(185,196,230,0.3)"></span>NIGHT</span>
-        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; color: #F3EBD3">Some steps take turns.</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C3CCD8; max-width: 440px">Two products that shouldn't share a night never land on the same one. The app tells you which goes tonight.</p>
+  <section data-sky="night" class="chapter flip">
+      <div class="clipphone rv"><video src="assets/clip-build.mp4" poster="assets/clip-build.jpg" muted loop playsinline preload="none" aria-label="Eolgul building a routine, step by step"></video></div>
+      <div class="ch-text">
+        <span class="eyebrow">TONIGHT</span>
+        <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.03em; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; color: #F3EBD3">A routine made<br>for <span style="color: var(--accent)">you.</span></h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C3CCD8; max-width: 440px">Morning and evening, from your answers and your scan, by our own rules. Usually under a minute. Anything you told us you avoid is left out.</p>
       </div>
   </section>
 
-  <footer style="position: relative; z-index: 1; color: #C3CCD8; overflow: hidden">
-    <div style="max-width: 1100px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
-      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.03em; color: #F3EBD3">Same time <span style="font-style: italic; color: #8FD6CB">tomorrow.</span></h2>
+  <footer data-sky="night" style="position: relative; z-index: 1; color: #C3CCD8; overflow: hidden">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 40px 24px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+      <div class="stage night" style="width: 180px; height: 210px"><div class="buddy" data-mode="sleep" role="img" aria-label="Eolgul's little guide, dozing. Tap to wake."></div></div>
+      <h2 style="margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: clamp(40px, 5.4vw, 68px); letter-spacing: -0.03em; color: #F3EBD3">Same time <span style="color: #8FD6CB">next week.</span></h2>
       <a class="badge" href="https://apps.apple.com/us/app/eolgul-k-beauty-skin-routine/id6782205207"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" width="150" height="50" onerror="this.parentNode.classList.add('fb');this.remove()"><span>Download on the App Store</span></a>
       <div style="margin-top: 56px; width: 100%; display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; font-size: 13px; border-top: 1px solid rgba(195, 204, 216, 0.18); padding-top: 24px">
         <span>Eolgul Labs · Built by Daniel Cha · Not medical advice</span>
@@ -346,14 +507,31 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
 
 </div>
 <script>
+
 (function(){
   var day=document.getElementById('day'), sky=document.getElementById('sky'), sun=document.getElementById('sun'), moon=document.getElementById('moon');
   var period=document.getElementById('period'), dial=document.getElementById('dial'), dots=document.querySelectorAll('.orbdot');
   var last='';
+
+  // The page's sky is built from its sections: each section says which sky it sits in (data-sky), and the
+  // background blends between them. The night starts exactly where the first night section starts, so the
+  // sun sets and the moon rises in step with the text, whatever the screen size.
+  var SKY={morning:'#FFF4E2',day:'#EAF2F8',dusk:'#ECE7F2',night:'#1C2638'};
+  function paintSky(){
+    var secs=day.querySelectorAll('[data-sky]'), H=day.scrollHeight||1, stops=[], firstNight=null, top0=day.getBoundingClientRect().top;
+    for(var i=0;i<secs.length;i++){
+      var r=secs[i].getBoundingClientRect(), a=(r.top-top0)/H*100, b=(r.bottom-top0)/H*100, k=secs[i].getAttribute('data-sky');
+      if(k==='night'&&firstNight===null){ firstNight=a; stops.push('#7A769F '+(a-3).toFixed(2)+'%'); }
+      stops.push(SKY[k]+' '+(a+(i?4:0)).toFixed(2)+'%', SKY[k]+' '+(b-4).toFixed(2)+'%');
+    }
+    day.style.background='linear-gradient(180deg,'+stops.join(',')+')';
+    if(firstNight!==null) NIGHT=(firstNight+2)/100;
+    var st=document.getElementById('stars'); if(st&&firstNight!==null) st.style.height=(100-firstNight)+'%';
+  }
   function cl(x){return Math.max(0,Math.min(1,x));}
   // c = where the middle of the screen sits in the page (0 top, 1 bottom), measured from the sky layer
   // itself, so the sun and moon always agree with the sky behind them. NIGHT matches the page gradient.
-  var NIGHT=0.765;
+  var NIGHT=0.8; // set by paintSky() from where the first night section starts
   function frame(){
     var r=day.getBoundingClientRect(), k=sky.getBoundingClientRect();
     var still=!r.height||k.height>r.height*0.6;   // nothing to scroll (print): sun rests in the hero, moon in the night
@@ -388,22 +566,408 @@ button:focus-visible{outline:2px solid #1E6F68;outline-offset:3px}
     }
     requestAnimationFrame(frame);
   }
+  paintSky(); addEventListener('resize',paintSky); addEventListener('load',paintSky);
   requestAnimationFrame(frame);
   dial.addEventListener('input',function(){ var e=document.scrollingElement||document.documentElement; e.scrollTop=(dial.value/1000)*(e.scrollHeight-e.clientHeight); });
   // the switch that refuses to turn on
-  var tries=0, notes=['Try it.','Not an option.','Still not an option.','It isn’t wired to anything. On purpose.'], knob=document.getElementById('knob'), note=document.getElementById('note');
-  document.getElementById('tryit').addEventListener('click',function(){ tries++; knob.className=tries%2?'nudge':'nudge2'; note.textContent=notes[Math.min(tries,notes.length-1)]; });
+  var tries=0, notes=['Not an option.','Not an option.','Still not an option.','It isn’t wired to anything. On purpose.'], knob=document.getElementById('knob'), note=document.getElementById('note');
+  function nudge(){ tries++; knob.className=tries%2?'nudge':'nudge2'; note.textContent=notes[1+((tries-1)%3)]; }
+  document.getElementById('tryit').addEventListener('click',nudge);
   // On your phone / What's sent: flips by itself until someone taps it. The numbers are labelled example values.
   var bP=document.getElementById('pm-photo'), bN=document.getElementById('pm-nums'), vP=document.getElementById('pm-photo-view'), vN=document.getElementById('pm-nums-view'), held=false, nums=false;
   function show(n){ nums=n; bP.setAttribute('aria-pressed',String(!n)); bN.setAttribute('aria-pressed',String(n)); vP.hidden=n; vN.hidden=!n; }
-  bP.addEventListener('click',function(){ held=true; show(false); }); bN.addEventListener('click',function(){ held=true; show(true); });
+  bP.addEventListener('click',function(){ show(false); }); bN.addEventListener('click',function(){ show(true); });
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) setInterval(function(){ if(!held) show(!nums); },3600);
   // Age range: from the privacy policy. Under 13: checklist on the phone only. 13 to 17: no scan, no AI. 18+: all, AI only with permission.
-  var A=[[0,0,0,1,'No account, and nothing about them is sent to us or to any AI.'],[0,0,1,1,'They build their own routine from our list. Strong products are flagged.'],[1,1,1,1,'AI only after you agree. Say no and you get a routine built by fixed rules.']];
+  var A=[[0,0,0,1,'No account, and nothing about them is sent to us or to any AI.'],[0,0,1,1,'A starter routine from our list. No face scan, and nothing sent to AI.'],[1,1,1,1,'AI only after you agree. Say no and you get a routine built by fixed rules.']];
   var ages=document.querySelectorAll('.age'), feats=document.querySelectorAll('.feat'), ageNote=document.getElementById('age-note');
   function setAge(k){ for(var i=0;i<ages.length;i++) ages[i].setAttribute('aria-pressed',String(i===k)); for(var j=0;j<feats.length;j++){ var on=A[k][j]===1; feats[j].className='feat '+(on?'on':'off'); feats[j].querySelector('.fs').textContent=on?'ON':'OFF'; } ageNote.textContent=A[k][4]; }
   for(var i=0;i<ages.length;i++) ages[i].addEventListener('click',(function(k){return function(){ setAge(k); };})(i));
   setAge(2);
+  // all three run on their own while the promises are on screen
+  (function(){ var box=document.getElementById('tryit'), on=false, k=2, tA=null, tB=null, RMq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(RMq||!('IntersectionObserver' in window)) return;
+    function loopA(){ k=(k+2)%3; setAge(k); tA=setTimeout(loopA,3400); }
+    function loopB(){ nudge(); tB=setTimeout(loopB,2600); }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!on){ on=true; tA=setTimeout(loopA,2200); tB=setTimeout(loopB,900); }
+      else if(!e.isIntersecting&&on){ on=false; clearTimeout(tA); clearTimeout(tB); } }); },{threshold:.2}).observe(box.closest('section'));
+  })();
+
+
+  // Clips play only while on screen. The starting-point clip counts up once each time it comes into view.
+  var vids=document.querySelectorAll('.clipphone video');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+      if(e.isIntersecting){ if(v.preload!=='auto'){v.preload='auto';} if(v.hasAttribute('data-once')){ try{v.currentTime=0;}catch(_){} } if(!reduce){var p=v.play(); if(p&&p.catch)p.catch(function(){});} }
+      else v.pause(); }); },{threshold:.35});
+    vids.forEach(function(v){ io.observe(v); });
+  }
+
+  // What we never do: each scene plays on its own, over and over while it's on screen, a beat apart.
+  var nvs=document.querySelectorAll('.nv'), nvOn=false, nvT=null;
+  function nvPlay(t){ t.classList.remove('go'); void t.offsetWidth; t.classList.add('go','done'); }
+  function nvRound(){ nvs.forEach(function(t,i){ setTimeout(function(){ if(nvOn) nvPlay(t); }, 600*i); }); nvT=setTimeout(nvRound, 600*nvs.length+3400); }
+  if(reduce) nvs.forEach(function(t){ t.classList.add('done'); });
+  else if('IntersectionObserver' in window&&nvs.length){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ nvOn=e.isIntersecting; clearTimeout(nvT); if(nvOn) nvRound(); }); },{threshold:.25}).observe(nvs[0].parentNode);
+  }
+
+  // Side by side: weeks arrive one at a time against the first scan's band, then it starts over.
+  (function(){ var c=document.querySelector('.cmp'); if(!c) return;
+    var V=[67,65,66,64,68], X=[34,92,150,208,266], Y=function(v){ return (73.25-(v-67)*5.5).toFixed(2); };
+    var line=c.querySelector('.cmp-line'), pts=c.querySelector('.cmp-pts'), wk=c.querySelector('.cmp-wk'), rows=c.querySelector('.cmp-rows'), n=0, timer=null, NS2='http://www.w3.org/2000/svg';
+    for(var i=0;i<5;i++){ var tx=document.createElementNS(NS2,'text'); tx.setAttribute('x',X[i]); tx.setAttribute('y',140); tx.textContent='W'+(i+1); wk.appendChild(tx); }
+    function row(i){ var li=document.createElement('li'), first=i===0;
+      li.innerHTML='<span class="ic">W'+(i+1)+'</span><span class="tx">Week '+(i+1)+(i===n-1&&!first?' · Today':'')+'<small>'+(first?'Your starting point':'About the same as your first scan')+'</small></span><span class="v">'+V[i]+'</span>'; return li; }
+    function draw(){ line.setAttribute('points',X.slice(0,n).map(function(x,i){return x+','+Y(V[i]);}).join(' '));
+      while(pts.firstChild) pts.removeChild(pts.firstChild);
+      for(var i=0;i<n;i++){ var ci=document.createElementNS(NS2,'circle'); ci.setAttribute('cx',X[i]); ci.setAttribute('cy',Y(V[i])); ci.setAttribute('r',i===n-1?0:4.5); ci.setAttribute('fill',i===n-1?'#1B9384':'#fff'); ci.setAttribute('stroke','#1B9384'); ci.setAttribute('stroke-width','2.4'); pts.appendChild(ci);
+        if(i===n-1) (function(ci){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ ci.setAttribute('r',6); }); }); })(ci); }
+      while(rows.firstChild) rows.removeChild(rows.firstChild);
+      var show=n>1?[n-1,n-2,0].filter(function(v,i,a){return a.indexOf(v)===i;}):[0];
+      if(n===2) show=[1,0];
+      show.forEach(function(i){ rows.appendChild(row(i)); }); }
+    function step(){ n=n>=5?1:n+1; draw(); timer=setTimeout(step,n>=5?3200:1500); }
+    if(reduce){ n=5; draw(); return; }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!timer){ n=0; step(); } } else { clearTimeout(timer); timer=null; } }); },{threshold:.3}).observe(c); }
+    else { step(); }
+  })();
+
+  // ---------------------------------------------------------------------------------------------
+  // The guide (unnamed in public). One body, no face: all the personality is in the squash, the lean,
+  // the hop and where the five dots look. Poses follow the mascot pod's sheet: idle float, peek,
+  // curious tilt, crouch, airborne, land, wiggle, shrug-shiver. Never next to a score or a result.
+  // ---------------------------------------------------------------------------------------------
+  var NS='http://www.w3.org/2000/svg', RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DOTS={top:[0,-48,'#ECB24E'],center:[0,-4,'#2BA697'],left:[-40,26,'#E98A9D'],right:[40,28,'#A98CE6'],bottom:[0,58,'#6BA7E0']};
+  var EGG='M0 -86 C46 -86 72 -44 72 4 C72 52 42 86 0 86 C-42 86 -72 52 -72 4 C-72 -44 -46 -86 0 -86 Z';
+  var uid=0, pointer={x:-1,y:-1,t:0};
+  addEventListener('pointermove',function(e){ pointer.x=e.clientX; pointer.y=e.clientY; pointer.t=performance.now(); },{passive:true});
+  function el(n,a,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+  function ease(p){ return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
+
+  function Buddy(host,opts){
+    var id='g'+(uid++), self=this; opts=opts||{};
+    this.sleep=host.getAttribute('data-mode')==='sleep'; this.wakeUntil=0;
+    var svg=el('svg',{viewBox:'-110 -132 220 262','aria-hidden':'true'},host);
+    var defs=el('defs',{},svg);
+    var rg=el('radialGradient',{id:id+'b',cx:'.42',cy:'.36',r:'.75'},defs);
+    el('stop',{offset:'0','stop-color':'#FFFFFF'},rg); el('stop',{offset:'.7','stop-color':'#FBFDFC'},rg); el('stop',{offset:'1','stop-color':'#E6F2EF'},rg);
+    var bl=el('filter',{id:id+'f',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs); el('feGaussianBlur',{stdDeviation:'9'},bl);
+    var bs=el('filter',{id:id+'s',x:'-50%',y:'-50%',width:'200%',height:'200%'},defs); el('feGaussianBlur',{stdDeviation:'3.5'},bs);
+    var cp=el('clipPath',{id:id+'c'},defs); el('path',{d:EGG},cp);
+    this.shadow=el('ellipse',{cx:0,cy:104,rx:54,ry:9,fill:'rgba(26,35,50,.16)',filter:'url(#'+id+'s)'},svg);
+    this.motes=el('g',{},svg);
+    this.pos=el('g',{},svg); this.sq=el('g',{},this.pos); this.tilt=el('g',{},this.sq);
+    this.glow=el('ellipse',{cx:0,cy:2,rx:92,ry:106,fill:'#7FDCD2',opacity:this.sleep?'.6':'.42',filter:'url(#'+id+'f)'},this.tilt);
+    el('path',{d:EGG,fill:'url(#'+id+'b)'},this.tilt);
+    this.under=el('g',{'clip-path':'url(#'+id+'c)'},this.tilt);
+    this.ring=el('path',{d:EGG,fill:'none',stroke:'#2BA697','stroke-opacity':'.55','stroke-width':'5'},this.tilt);
+    this.look=el('g',{},this.tilt);
+    this.dotEls={}; this.dotGlow={};
+    for(var k in DOTS){ var d=DOTS[k];
+      this.dotGlow[k]=el('circle',{cx:d[0],cy:d[1],r:17,fill:d[2],opacity:'.16',filter:'url(#'+id+'s)'},this.look);
+      this.dotEls[k]=el('circle',{cx:d[0],cy:d[1],r:11,fill:d[2]},this.look); }
+    this.over=el('g',{},this.look);
+    this.sheen=el('rect',{x:-140,y:-100,width:34,height:200,fill:'rgba(255,255,255,.75)',transform:'rotate(18)',opacity:'0','clip-path':'url(#'+id+'c)'},this.tilt);
+    this.st={lx:0,ly:0,tilt:0,act:null,next:performance.now()+1800+Math.random()*2000,clicks:[],visible:false,hopH:opts.hop||56};
+    this.marks=[]; this.host=host; this.roam=!!opts.roam; this.ph=Math.random()*20; this.turn=0;
+    if(this.sleep) for(var k2 in this.dotEls) this.dotEls[k2].setAttribute('opacity','.6');
+    var stage=host.parentNode; stage.setAttribute('tabindex','0');
+    var tap=function(e){ if(e) e.preventDefault(); self.tap(); };
+    stage.addEventListener('click',tap);
+    stage.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') tap(e); });
+  }
+  Buddy.prototype.act=function(name,dur,extra){ this.st.act={n:name,t0:performance.now(),d:dur,x:extra||{}}; };
+  Buddy.prototype.tap=function(){
+    var now=performance.now(), s=this.st; s.clicks=s.clicks.filter(function(t){return now-t<1600;}); s.clicks.push(now);
+    if(this.sleep&&now>this.wakeUntil){ this.wakeUntil=now+7000; this.act('wake',900); return; }
+    if(RM){ this.act('look',900,{x:0,y:-4}); return; }
+    if(s.clicks.length>=3){ s.clicks=[]; this.act('wiggle',900); return; }
+    this.act('hop',1250,{h:s.hopH});
+  };
+  Buddy.prototype.puff=function(){
+    if(RM) return; var g=this.motes, cols=['#EAB04B','#2AA694','#E8889A','#A98BE6','#6FA6E2'];
+    for(var i=0;i<7;i++){ var a=Math.PI*(0.15+0.7*Math.random())+(i%2?0:Math.PI)*0, side=i%2?1:-1;
+      var c=el('circle',{cx:side*(30+Math.random()*20),cy:100,r:2+Math.random()*2,fill:cols[i%5],opacity:'.9'},g);
+      c._vx=side*(30+Math.random()*50); c._vy=-(40+Math.random()*60); c._t=performance.now(); }
+  };
+  // marks from what the person picked: newest full strength, earlier ones at half
+  Buddy.prototype.setMarks=function(list){
+    this.marks=list; var u=this.under, o=this.over; while(u.firstChild)u.removeChild(u.firstChild); while(o.firstChild)o.removeChild(o.firstChild);
+    var firm=false, self=this;
+    for(var k in this.dotEls) this.dotEls[k].setAttribute('opacity',this.sleep?'.6':'1');
+    list.forEach(function(m,i){
+      var op=i===list.length-1?1:.5, gu=el('g',{opacity:op},u), go=el('g',{opacity:op},o);
+      function ring(dot,col,dash){ var d=DOTS[dot]; var a={cx:d[0],cy:d[1],r:16.5,fill:'none',stroke:col,'stroke-width':'2.4'}; if(dash){a['stroke-dasharray']='1.4 3.2';a['stroke-linecap']='round';} el('circle',a,go); }
+      function glint(dot){ var d=DOTS[dot]; el('ellipse',{cx:d[0]-3.6,cy:d[1]-4.2,rx:3.4,ry:2.3,fill:'#fff',opacity:'.95'},go); }
+      switch(m){
+        case 'shine': glint('top'); glint('center'); el('ellipse',{cx:0,cy:-26,rx:16,ry:40,fill:'rgba(255,255,255,.55)',filter:'url(#'+self.host.querySelector('filter').id+')'},gu); break;
+        case 'dry': ['left','right'].forEach(function(k){ var d=DOTS[k]; el('circle',{cx:d[0],cy:d[1],r:11.5,fill:'rgba(255,255,255,.5)'},go);
+          el('ellipse',{cx:d[0]+(k==='left'?-14:14),cy:d[1]-12,rx:2.2,ry:1.2,fill:'#D9CBB5'},go); el('ellipse',{cx:d[0]+(k==='left'?-8:9),cy:d[1]+15,rx:1.8,ry:1,fill:'#D9CBB5'},go); }); break;
+        case 'redness': ['left','right'].forEach(function(k){ var d=DOTS[k]; el('circle',{cx:d[0],cy:d[1],r:26,fill:'#F08A9C',opacity:'.5',filter:'url(#'+self.host.querySelector('filter').id+')'},gu); }); break;
+        case 'spots': ring('top','#E0A33A'); ring('left','#E0A33A'); break;
+        case 'acne': ring('top','#E0786A'); ring('bottom','#E0786A'); break;
+        case 'lines': ring('top','#9B88C9'); break;
+        case 'firm': firm=op; break;
+        case 'pores': ring('top','#6E8BA6',1); ring('center','#6E8BA6',1); break;
+        case 'texture': ring('left','#C99A4E',1); ring('right','#C99A4E',1); break;
+        case 'dull': el('path',{d:EGG,fill:'rgba(255,200,130,.22)'},gu); break;
+      }
+    });
+    this.ring.setAttribute('stroke-width',firm?(5+4*firm).toFixed(1):'5'); this.ring.setAttribute('stroke-opacity',firm?'.95':'.55');
+  };
+  Buddy.prototype.react=function(m){
+    var R={shine:['bounce',650],dry:['shiver',700],redness:['breath',1500],spots:['look',1300,{x:-5,y:-6}],acne:['look',1300,{x:0,y:7}],
+           lines:['look',1100,{x:0,y:-8}],firm:['squeeze',900],pores:['look',1200,{x:0,y:-5}],texture:['glance',1300],dull:['sheen',1400]}[m];
+    if(R) this.act(R[0],RM?10:R[1],R[2]);
+  };
+  Buddy.prototype.frame=function(now,dt){
+    var s=this.st, t=now/1000, sleeping=this.sleep&&now>this.wakeUntil;
+    var fl=RM?0:(sleeping?1.2:3)*Math.sin((t+this.ph)*2*Math.PI/(sleeping?6:3.6));
+    var br=RM?0:(sleeping?.03:.018)*Math.sin((t+this.ph)*2*Math.PI/(sleeping?6:4.5));
+    var y=fl, sx=1-br*.5, sy=1+br, x=0, tilt=0, lx=0, ly=sleeping?5:0;
+    // where where the dots look: at the pointer if it moved recently, otherwise ahead
+    var R=this.host.getBoundingClientRect(), cx=R.left+R.width/2, cy=R.top+R.height*.45;
+    var shy=false;
+    if(this.roam&&now-pointer.t<4000&&pointer.x>=0){
+      var dx=pointer.x-cx, dy=pointer.y-cy, d=Math.sqrt(dx*dx+dy*dy)||1;
+      if(d<R.width*.36){ shy=true; lx=-dx/d*2; ly=4; tilt=-dx/d*4; }   // too close: shy, leans back, looks down
+    }
+    // The top guide never stands still: a slow figure-of-eight round its stage, leaning into the way it's
+    // going, with the body turning gently so the dots travel round it (the scan intro's 3D turn).
+    var turn=0;
+    if(this.roam&&!RM){ var t2=t+this.ph;
+      x+=26*Math.sin(t2*.42); y+=7*Math.sin(t2*.84); tilt+=5*Math.cos(t2*.42); turn=.38*Math.sin(t2*.6);
+      if(shy){ x*=.4; turn*=.3; } }
+    // idle moments, chosen at random, when nothing else is happening
+    if(!RM&&!sleeping&&!s.act&&now>s.next){
+      if(this.roam){ var pk=['spin','lookround','hop','spin','lookround','bounce','wiggle','peek'][Math.floor(Math.random()*8)];
+        this.act(pk,{spin:1700,lookround:2200,hop:1250,bounce:650,wiggle:850,peek:1300}[pk],{h:s.hopH*.7,side:Math.random()<.5?-1:1}); s.next=now+1800+Math.random()*2200; }
+      else { var pick=['peek','tilt','glance','bounce','tilt'][Math.floor(Math.random()*5)];
+        this.act(pick,{peek:1300,tilt:1500,glance:1500,bounce:650}[pick],{side:Math.random()<.5?-1:1}); s.next=now+5000+Math.random()*5000; } }
+    var a=s.act;
+    if(a){ var p=Math.min(1,(now-a.t0)/a.d), e;
+      switch(a.n){
+        case 'hop': { var T=(now-a.t0)/1000, H=a.x.h;
+          if(T<.16){ e=T/.16; sy*=1-.14*e; sx*=1+.1*e; }
+          else if(T<.66){ e=(T-.16)/.5; y-=H*Math.sin(Math.PI*e); sy*=1.07-.07*Math.abs(.5-e)*2; sx*=.95+.05*Math.abs(.5-e)*2; ly-=4; if(!a.landed&&e>.98){a.landed=1;} }
+          else { e=T-.66; if(!a.puffed){ a.puffed=1; this.puff(); } var dmp=Math.exp(-6*e)*Math.cos(16*e); sy*=1-.13*dmp; sx*=1+.1*dmp; tilt+=3*Math.exp(-5*e)*Math.sin(12*e); }
+          break; }
+        case 'bounce': y-=14*Math.sin(Math.PI*p); sy*=1+.04*Math.sin(Math.PI*p); break;
+        case 'peek': e=Math.sin(Math.PI*p); tilt+=-11*e; lx+=-6*e; x+=-6*e; break;
+        case 'tilt': e=Math.sin(Math.PI*p); tilt+=10*e*(a.x.side||1); ly+=-4*e; break;
+        case 'glance': lx+= p<.5?-7*Math.sin(Math.PI*p*2):7*Math.sin(Math.PI*(p-.5)*2); break;
+        case 'wiggle': tilt+=7*Math.sin(p*Math.PI*6)*(1-p); sy*=1+.03*Math.sin(p*Math.PI*6); break;
+        case 'shiver': x+=1.8*Math.sin(now/12)*(1-p); break;
+        case 'shake': tilt+=9*Math.sin(p*Math.PI*5)*(1-p); break;
+        case 'squeeze': e=p<.35?p/.35:Math.exp(-6*(p-.35))*Math.cos(14*(p-.35)); sx*=1-.1*e; sy*=1+.08*e; break;
+        case 'breath': e=Math.sin(Math.PI*p); sx*=1+.04*e; sy*=1+.05*e; break;
+        case 'look': e=Math.sin(Math.PI*Math.min(1,p*1.2)); lx=a.x.x*e+lx*(1-e); ly=a.x.y*e+ly*(1-e); break;
+        case 'sheen': this.sheen.setAttribute('opacity',p<.95?'1':'0'); this.sheen.setAttribute('x',(-140+260*ease(p)).toFixed(1)); break;
+        case 'spin': turn+=2*Math.PI*ease(p); y-=10*Math.sin(Math.PI*p); sy*=1+.03*Math.sin(Math.PI*p); break;
+        case 'lookround': e=p<.3?ease(p/.3):p<.7?1:1-ease((p-.7)/.3); turn+=1.05*e*a.x.side; tilt+=4*e*a.x.side; break;
+        case 'wake': e=Math.sin(Math.PI*p); sy*=1+.1*e; sx*=1-.05*e; ly=-5*e; break;
+      }
+      if(p>=1){ s.act=null; }
+    }
+    if(this.roam){ var tk=Math.min(1,dt/80); this.turn+=(turn-this.turn)*tk; if(Math.abs(turn-this.turn)>3) this.turn=turn;
+      for(var q0 in DOTS){ var D=DOTS[q0], w=72*Math.sqrt(Math.max(.05,1-Math.pow((D[1]-4)/90,2))), lon=Math.asin(Math.max(-1,Math.min(1,D[0]/w)))+this.turn,
+        nx=w*Math.sin(lon), dp=Math.cos(lon), vis=Math.max(0,Math.min(1,(dp+.1)/.35));
+        this.dotEls[q0].setAttribute('cx',nx.toFixed(2)); this.dotEls[q0].setAttribute('r',(11*(.55+.45*Math.max(0,dp))).toFixed(2)); this.dotEls[q0].setAttribute('opacity',vis.toFixed(2));
+        this.dotGlow[q0].setAttribute('cx',nx.toFixed(2)); this.dotGlow[q0].setAttribute('opacity',(.16*vis).toFixed(3)); } }
+    // smooth the eyes and the lean so nothing snaps
+    var k=Math.min(1,dt/90); s.lx+=(lx-s.lx)*k; s.ly+=(ly-s.ly)*k; s.tilt+=(tilt-s.tilt)*Math.min(1,dt/140);
+    this.pos.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
+    this.sq.setAttribute('transform','translate(0 88) scale('+sx.toFixed(4)+' '+sy.toFixed(4)+') translate(0 -88)');
+    this.tilt.setAttribute('transform','rotate('+s.tilt.toFixed(2)+' 0 30)');
+    this.look.setAttribute('transform','translate('+s.lx.toFixed(2)+' '+s.ly.toFixed(2)+')');
+    var lift=Math.max(0,-y)/80; this.shadow.setAttribute('rx',(54*(1-.45*lift)).toFixed(1)); this.shadow.setAttribute('opacity',(1-.6*lift).toFixed(2));
+    // landing motes
+    var g=this.motes; for(var i=g.childNodes.length-1;i>=0;i--){ var c=g.childNodes[i], T=(now-c._t)/1000; if(T>.9){g.removeChild(c);continue;}
+      c.setAttribute('transform','translate('+(c._vx*T).toFixed(1)+' '+(c._vy*T+90*T*T).toFixed(1)+')'); c.setAttribute('opacity',(.9*(1-T/.9)).toFixed(2)); }
+    var dim=sleeping?'.6':'1'; if(this._dim!==dim){ this._dim=dim; if(!this.roam) for(var q in this.dotEls) this.dotEls[q].setAttribute('opacity',dim); this.glow.setAttribute('opacity',sleeping?'.6':'.42'); }
+  };
+
+  var buddies=[];
+  document.querySelectorAll('.buddy').forEach(function(h){ var b=new Buddy(h,{hop:h.closest('.big')?60:42,roam:h.id==='buddy-hero'}); h._b=b; buddies.push(b); });
+  if('IntersectionObserver' in window){ var bio=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target._b.st.visible=e.isIntersecting; }); }); buddies.forEach(function(b){ bio.observe(b.host); }); }
+  else buddies.forEach(function(b){ b.st.visible=true; });
+  var lastT=performance.now();
+  function tick(now){ var dt=Math.min(64,now-lastT); lastT=now; for(var i=0;i<buddies.length;i++) if(buddies[i].st.visible) buddies[i].frame(now,dt); requestAnimationFrame(tick); }
+  buddies.forEach(function(b){ b.frame(performance.now(),16); }); requestAnimationFrame(tick);
+
+  // "Your guide wears what bothers you": up to three picks, newest at full strength
+  var wb=document.getElementById('buddy-wears'); wb=wb&&wb._b; var picks=[], cap=document.getElementById('wears-caption');
+  var chipsEls=document.querySelectorAll('.chip');
+  function syncChips(){ chipsEls.forEach(function(c){ var k=c.getAttribute('data-mark'), i=picks.indexOf(k); c.setAttribute('aria-pressed',String(i>=0)); c.classList.toggle('faded',i>=0&&i<picks.length-1); }); }
+  chipsEls.forEach(function(c){ c.addEventListener('click',function(){
+    var k=c.getAttribute('data-mark'), i=picks.indexOf(k);
+    if(i>=0){ picks.splice(i,1); wb.act('shake',550); cap.innerHTML=picks.length?cap.innerHTML:'Pick a concern.'; }
+    else { picks.push(k); if(picks.length>3) picks.shift(); wb.react(k);
+      cap.innerHTML='<b>'+c.textContent+'</b>'+c.getAttribute('data-desc'); }
+    wb.setMarks(picks.slice()); syncChips(); }); });
+
+  // ---------------------------------------------------------------------------------------------
+  // The top guide: a port of the app's own Mascot.tsx (scene myFaceEmpty), same numbers and curves.
+  // Every move returns deltas that are zero at both ends, so the pose is the SUM of whatever is playing,
+  // plus the idle float, breath and dot drift. On the web it opens with the throw story (wind-up, throw
+  // the five dots out into the dot field, stand there with an empty face: tilt, shrug, tilt; then the
+  // field swirls back in alternating spirals, the dots snap home, a landing and a wiggle), then a
+  // livelier scheduler than the app's, because a landing page has seconds, not minutes:
+  // tilt, peek, hop, look round, wiggle, the full turn from the welcome, and the throw again.
+  // Tap: the app's startled squash and wiggle. Reduce Motion: a still mark at Front.
+  // ---------------------------------------------------------------------------------------------
+  (function(){
+    var host=document.getElementById('rou-hero'); if(!host) return;
+    var NS='http://www.w3.org/2000/svg', RMr=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function el(n,a,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+    // geometry, in the app's units: a 140 x 168 body box inside a 220 x 236 canvas
+    var A=60,B=74,C=40,DOT_R=11,RING='#2BA697',MAX_TURN=36*Math.PI/180, CX=110, CY=134, BASE=218;
+    var DOTS=[{x:0,y:-48,c:'#ECB24E',f:1,dr:2.9},{x:-34,y:20,c:'#E98A9D',f:.8,dr:3.3},{x:34,y:20,c:'#A98CE6',f:.8,dr:3.7},{x:0,y:0,c:'#2BA697',f:.65,dr:3.1},{x:0,y:50,c:'#6BA7E0',f:.45,dr:3.5}];
+    var COLS=DOTS.map(function(d){return d.c;});
+    // curve helpers, as in the app
+    function c01(x){ return Math.max(0,Math.min(1,x)); }
+    function ss(x){ var t=c01(x); return t*t*(3-2*t); }
+    function ramp(s,a,b){ return ss((s-a)/(b-a)); }
+    function bell(s,a,b,hold){ if(hold===undefined) hold=.34; if(s<=a||s>=b) return 0; var L=b-a, up=a+L*(1-hold)/2, dn=b-L*(1-hold)/2;
+      if(s<up) return ss((s-a)/(up-a)); if(s<dn) return 1; return 1-ss((s-dn)/(b-dn)); }
+    function wobble(t){ return (t<0||t>1.2)?0:Math.exp(-7*t)*Math.cos(19*t); }
+    function wiggleAt(t){ return (t<0||t>.8)?0:Math.sin(2*Math.PI*t/.27)*Math.pow(1-t/.8,2); }
+    function interp(v,xs,ys){ if(v<=xs[0]) return ys[0]; for(var i=1;i<xs.length;i++) if(v<=xs[i]){ var u=(v-xs[i-1])/(xs[i]-xs[i-1]); return ys[i-1]+u*(ys[i]-ys[i-1]); } return ys[ys.length-1]; }
+    function Z(){ return {ty:0,rot:0,sx:0,sy:0,turn:0,follow:0,puff:0,puffOp:0,faceOut:0,field:0,swirl:0,spin:0}; }
+    var SIGNED={rot:1,turn:1};
+    var LANDINGS=[0,1,2,3].map(function(){ return {depth:.12+Math.random()*.07,d:6+Math.random()*2.5,f:16.5+Math.random()*4.5,tip:-4+Math.random()*8}; });
+    var SPEC={depth:.16,d:7,f:19,tip:0};
+    function hops(s,list,p,land){ land=land||SPEC; list.forEach(function(hp){
+      if(s>=hp.crouch&&s<hp.take){ var u=ss((s-hp.crouch)/(hp.take-hp.crouch)); p.sy-=.14*u*hp.k; p.sx+=.1*u*hp.k; }
+      if(s>=hp.take&&s<hp.land){ var q=(s-hp.take)/(hp.land-hp.take); p.ty-=hp.h*4*q*(1-q); var st=1-.7*Math.sin(Math.PI*q); p.sy+=.1*st*hp.k; p.sx-=.07*st*hp.k; p.follow+=5*hp.k*(1-q)*(1-q); }
+      var tau=s-hp.land;
+      if(tau>=0){ var w=tau>1.2?0:Math.exp(-land.d*tau)*Math.cos(land.f*tau); p.sy-=land.depth*w*hp.k; p.sx+=land.depth*.625*w*hp.k;
+        if(land.tip) p.rot+=land.tip*ss(tau/.06)*Math.exp(-4*tau);
+        if(tau<1) p.follow+=6*hp.k*Math.exp(-9*tau)*Math.cos(15*tau);
+        if(tau<.55){ var q2=tau/.55; p.puff=Math.max(p.puff,1-(1-q2)*(1-q2)); p.puffOp=Math.max(p.puffOp,(1-q2)*(hp.k===1?.9:.55)); } } }); }
+    function throwGather(s,t0,empty,p){ var t=s-t0;
+      var wind=ramp(t,0,.6)-ramp(t,.6,.75); p.sy-=.12*wind; p.sx+=.08*wind; p.rot-=6*wind;
+      var rel=bell(t,.6,1.25,.2); p.ty-=14*rel; p.sy+=.08*rel; p.sx-=.05*rel;
+      var g0=1.4+empty;
+      p.faceOut=ramp(t,.62,1.32)-ramp(t,g0+1.05,g0+1.25);
+      p.field=ramp(t,.75,1.6)-ramp(t,g0,g0+1.2);
+      p.swirl=(t>=g0&&t<g0+1.2)?ramp(t,g0,g0+1.2):0;
+      var tau=t-(g0+1.25);
+      if(tau>=0){ var w=wobble(tau); p.sy-=.16*w; p.sx+=.1*w; if(tau<1) p.follow+=6*Math.exp(-9*tau)*Math.cos(15*tau); p.rot+=4*wiggleAt(tau-.25); } }
+    var MOVES={
+      throwStory:{dur:8.4,pose:function(s){ var p=Z(); throwGather(s,1.0,3.4,p); p.rot+=10*bell(s,2.75,3.6)-10*bell(s,4.15,5.0);
+        var sh=bell(s,3.62,4.05,.2); p.sy-=.08*sh; p.sx+=.05*sh; p.ty-=3*sh; return p; }},
+      // the web's throw keeps the story's shrug: it's the best beat
+      throw:{dur:6.4,pose:function(s){ var p=Z(); throwGather(s,0,2.4,p); p.rot+=9*bell(s,1.45,2.3)-9*bell(s,2.75,3.6);
+        var sh=bell(s,2.25,2.7,.2); p.sy-=.08*sh; p.sx+=.05*sh; p.ty-=3*sh; return p; }},
+      tilt:{dur:1.0,pose:function(s){ var p=Z(); p.rot=10.5*bell(s,0,1,.3); return p; }},
+      peek:{dur:1.8,pose:function(s){ var p=Z(), k=ramp(s,0,.8)-ramp(s,1.15,1.8); p.rot=-7*k; p.ty=-6*k; p.turn=.28*k; return p; }},
+      look:{dur:2.4,pose:function(s){ var p=Z(), k=ramp(s,0,.6)-ramp(s,1.6,2.3); p.turn=.4*k; p.rot=-3*k; return p; }},
+      wiggle:{dur:.9,pose:function(s){ var p=Z(), w=wiggleAt(s); p.rot=4*w; p.sx=.05*Math.abs(w); p.sy=-.05*Math.abs(w); return p; }},
+      // the welcome's full turn: the dots go round the back, a lift, a half-strength landing
+      spin:{dur:1.6,pose:function(s){ var p=Z(); p.spin=2*Math.PI*ramp(s,0,.8); var l=bell(s,0,.8,.2); p.ty-=6*l; p.sy+=.04*l;
+        var w=(s>=.8&&s<1.4)?wobble(s-.8):0; p.sy-=.07*w; p.sx+=.05*w; return p; }},
+      // the story's big hop (38 pt), for fun
+      bighop:{dur:1.9,pose:function(s){ var p=Z(); hops(s,[{crouch:0,take:.22,land:.68,h:38,k:1}],p); return p; }},
+      startle:{dur:1.5,pose:function(s){ var p=Z(); if(s<.12){ var u=ss(s/.12); p.sy-=.18*u; p.sx+=.12*u; p.follow+=4*u; }
+        else { var w=wobble(s-.12); p.sy-=.18*w; p.sx+=.12*w; p.follow+=4*Math.exp(-9*(s-.12))*Math.cos(15*(s-.12)); }
+        p.rot+=4*wiggleAt(s-.55); return p; }}
+    };
+    [0,1,2,3].forEach(function(i){ MOVES['hop'+i]={dur:1.5,pose:function(s){ var p=Z(); hops(s,[{crouch:0,take:.08,land:.38,h:16,k:.55}],p,LANDINGS[i]); return p; }}; });
+
+    // the turn: dots sit on an ellipsoid (60, 74, 40) rotated about its vertical axis
+    var PRE=DOTS.map(function(d){ var z=C*Math.sqrt(Math.max(0,1-Math.pow(d.x/A,2)-Math.pow(d.y/B,2))), nx=d.x/(A*A), ny=d.y/(B*B), nz=z/(C*C), nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1; return {z:z,nx:nx/nl,n0:nz/nl}; });
+    function proj(i,th){ var d=DOTS[i], q=PRE[i]; var x2=d.x*Math.cos(th)+q.z*Math.sin(th), nz2=-q.nx*Math.sin(th)+q.n0*Math.cos(th);
+      return {dx:x2-d.x, sx:Math.max(.15,Math.min(1.15,nz2/q.n0)), op:ss((nz2-.04)/.22)}; }
+
+    // ---- drawing ----
+    var svg=el('svg',{viewBox:'0 0 220 236','aria-hidden':'true'},host); svg.style.overflow='visible';
+    var defs=el('defs',{},svg);
+    var ag=el('radialGradient',{id:'rouAura',cx:'50%',cy:'50%',r:'50%'},defs);
+    el('stop',{offset:'0','stop-color':'#FFFFFF','stop-opacity':'.9'},ag); el('stop',{offset:'.55','stop-color':'#DFF5F1','stop-opacity':'.55'},ag); el('stop',{offset:'1','stop-color':'#DFF5F1','stop-opacity':'0'},ag);
+    var hg=el('radialGradient',{id:'rouHi',cx:'50%',cy:'50%',r:'50%'},defs);
+    el('stop',{offset:'0','stop-color':'#EAF8F5','stop-opacity':'.9'},hg); el('stop',{offset:'1','stop-color':'#EAF8F5','stop-opacity':'0'},hg);
+    var sg=el('radialGradient',{id:'rouSh',cx:'50%',cy:'50%',r:'50%'},defs);
+    el('stop',{offset:'0','stop-color':'#1A2332','stop-opacity':'.16'},sg); el('stop',{offset:'1','stop-color':'#1A2332','stop-opacity':'0'},sg);
+    // the field: ~220 dots in three layers round his centre, densest near him, faded at the top
+    var FW=Math.max(380,Math.min(560,(host.closest('.hero')||document.body).getBoundingClientRect().width/1.6)), FT=-150, FB=170;
+    var seed=5>>>0; function lr(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+    var layers=[0,1,2].map(function(){ return el('g',{opacity:'0'},svg); });
+    for(var i=0;i<220;i++){ var y=FT+Math.pow(lr(),1.25)*(FB-FT), x=(lr()-.5)*FW, down=Math.max(0,1-(y-FT)/(FB-FT)), top=ss((y-FT)/60), near=1-.45*Math.min(1,Math.hypot(x,y)/220);
+      el('circle',{cx:(CX+x).toFixed(1),cy:(CY+y).toFixed(1),r:(1.7+lr()*2.6).toFixed(2),fill:COLS[i%5],'fill-opacity':(.85*down*top*near).toFixed(3)},layers[i%3]); }
+    var aura=el('ellipse',{cx:CX,cy:CY,rx:105,ry:112,fill:'url(#rouAura)'},svg);
+    var shadow=el('ellipse',{cx:CX,cy:BASE+4,rx:44,ry:7,fill:'url(#rouSh)'},svg);
+    var moteG=el('g',{},svg), MOTES=[];
+    for(var m=0;m<14;m++){ var rr=function(n){ var v=Math.sin((m+1)*12.9898+n*78.233)*43758.5453; return v-Math.floor(v); };
+      MOTES.push({x:-62+rr(1)*124,y:10+rr(2)*50,rise:36+rr(3)*26,size:3+rr(4)*2.5,dur:2.8+rr(5)*1.6,delay:m*.29,e:el('circle',{r:((3+rr(4)*2.5)/2).toFixed(2),fill:COLS[m%5],opacity:'0'},moteG)}); }
+    var puffG=el('g',{},svg), puffs=[];
+    function rollPuff(){ while(puffG.firstChild) puffG.removeChild(puffG.firstChild); puffs=[]; var n=8+Math.floor(Math.random()*5), cs=COLS.slice().sort(function(){return Math.random()-.5;}), first=Math.random()<.5?1:-1;
+      for(var j=0;j<n;j++){ var sz=4+Math.random()*3.5; puffs.push({side:j%2?-first:first,ang:Math.PI*(.04+Math.random()*.46),reach:.65+Math.random()*.7,lift:.2+Math.random()*.5,size:sz,shrink:Math.random()*.7,op:.65+Math.random()*.3,e:el('circle',{r:(sz/2).toFixed(2),fill:cs[j%5],opacity:'0'},puffG)}); } }
+    rollPuff();
+    var body=el('g',{},svg);
+    el('ellipse',{cx:CX,cy:CY,rx:A+5,ry:B+5,fill:'none',stroke:RING,'stroke-opacity':'.12','stroke-width':'6'},body);
+    el('ellipse',{cx:CX,cy:CY,rx:A,ry:B,fill:'#FFFFFF'},body);
+    el('ellipse',{cx:CX,cy:CY,rx:A,ry:B,fill:'none',stroke:RING,'stroke-opacity':'.55','stroke-width':'5'},body);
+    var hi=el('ellipse',{cx:96,cy:110,rx:26,ry:30,fill:'url(#rouHi)'},body);
+    var dotEls=DOTS.map(function(d){ return el('circle',{cx:0,cy:0,r:DOT_R,fill:d.c},body); });
+
+    // ---- the clock, the moves that are playing, the scheduler ----
+    var playing=[], last=null, lastThrow=-99, lastHop=-1, clock=0, visible=false, next=0, started=false;
+    function play(name,sign){ if(name==='hop'){ var o=[0,1,2,3].filter(function(i){return i!==lastHop;}); lastHop=o[Math.floor(Math.random()*o.length)]; name='hop'+lastHop; }
+      if(/^hop|bighop/.test(name)) rollPuff();
+      playing=playing.filter(function(p){ return p.n!==name; }); playing.push({n:name,t0:clock,sign:sign||1});
+      if(name==='throw'||name==='throwStory') lastThrow=clock; }
+    var W=[['tilt',2],['peek',2],['hop',2],['look',2],['wiggle',1],['throw',2],['spin',2],['bighop',1]];
+    function schedule(){ var pool=W.filter(function(w){ return w[0]!==last&&(w[0]!=='throw'||clock-lastThrow>=16); }), tot=pool.reduce(function(n,w){return n+w[1];},0), r=Math.random()*tot, pick=pool[0][0];
+      for(var i=0;i<pool.length;i++){ if((r-=pool[i][1])<0){ pick=pool[i][0]; break; } }
+      last=pick; play(pick,Math.random()<.5?1:-1); }
+    var tapSlots=0;
+    host.parentNode.addEventListener('click',function(){ if(RMr) return; var busy=playing.filter(function(p){return p.n==='startle';}).length; if(busy) return; play('startle'); });
+    host.parentNode.setAttribute('tabindex','0');
+    host.parentNode.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(!RMr) play('startle'); } });
+
+    function draw(){
+      var p=Z(), keep=[];
+      for(var i=0;i<playing.length;i++){ var pl=playing[i], s=clock-pl.t0, M=MOVES[pl.n]; if(s>=M.dur) continue; keep.push(pl);
+        var q=M.pose(s); for(var c in q) p[c]+=q[c]*(SIGNED[c]?pl.sign:1); }
+      playing=keep;
+      var floatY=RMr?0:-3.5*Math.sin(2*Math.PI*clock/3.4), breath=RMr?0:.5-.5*Math.cos(2*Math.PI*clock/4.2);
+      var ty=p.ty+floatY, sx=1+p.sx, sy=1+p.sy;
+      body.setAttribute('transform','translate('+CX+' '+BASE+') translate(0 '+ty.toFixed(2)+') rotate('+p.rot.toFixed(2)+') scale('+sx.toFixed(4)+' '+sy.toFixed(4)+') translate('+(-CX)+' '+(-BASE)+')');
+      aura.setAttribute('transform','translate('+CX+' '+CY+') scale('+(1+.035*breath).toFixed(4)+') translate('+(-CX)+' '+(-CY)+')');
+      var lift=Math.max(0,-ty)/40; shadow.setAttribute('rx',(44*(1-.35*lift)).toFixed(1)); shadow.setAttribute('opacity',(1-.55*lift).toFixed(2));
+      var th=((-MAX_TURN*p.turn+p.spin)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      hi.setAttribute('transform','translate('+(-Math.sin(th)/Math.sin(MAX_TURN)*14).toFixed(2)+' 0)');
+      var fo=p.faceOut, faceIn=interp(fo,[0,.6,1],[1,.35,0]);
+      for(var k=0;k<5;k++){ var d=DOTS[k], pr=proj(k,th);
+        var dy=p.follow*d.f+interp(fo,[0,.5,1],[0,-22,d.y>=0?34:10]);
+        var ox=fo*(d.x===0?(d.y<0?-40:d.y>0?44:20):Math.sign(d.x)*90);
+        var dxr=RMr?0:1.5*Math.cos(2*Math.PI*clock/d.dr), dyr=RMr?0:1.5*Math.sin(2*Math.PI*clock/d.dr);
+        dotEls[k].setAttribute('transform','translate('+(CX+d.x+pr.dx+ox+dxr).toFixed(2)+' '+(CY+d.y+dy+dyr).toFixed(2)+') scale('+pr.sx.toFixed(3)+' 1)');
+        dotEls[k].setAttribute('opacity',(pr.op*faceIn).toFixed(3)); }
+      var fOp=interp(p.field,[0,.35,1],[0,.8,1]), fSc=.06+.94*c01(p.field);
+      for(var L=0;L<3;L++){ var dir=L===1?-1:1, ang=p.swirl*dir*(150+40*L);
+        layers[L].setAttribute('opacity',fOp.toFixed(3)); layers[L].setAttribute('transform','translate('+CX+' '+CY+') rotate('+ang.toFixed(2)+') scale('+fSc.toFixed(4)+') translate('+(-CX)+' '+(-CY)+')'); }
+      for(var j=0;j<puffs.length;j++){ var f=puffs[j];
+        f.e.setAttribute('cx',(CX+p.puff*f.side*Math.cos(f.ang)*f.reach*48).toFixed(2)); f.e.setAttribute('cy',(BASE-f.size/2-p.puff*Math.sin(f.ang)*f.lift*12).toFixed(2));
+        f.e.setAttribute('r',(f.size/2*(1-f.shrink*c01(p.puff))).toFixed(2)); f.e.setAttribute('opacity',(p.puffOp*f.op/.9).toFixed(3)); }
+      for(var mi=0;mi<MOTES.length;mi++){ var mo=MOTES[mi], u=RMr?-1:((clock-mo.delay)/mo.dur); if(u<0){ mo.e.setAttribute('opacity','0'); continue; } u=u-Math.floor(u); var e2=1-(1-u)*(1-u);
+        mo.e.setAttribute('cx',(CX+mo.x).toFixed(1)); mo.e.setAttribute('cy',(CY+mo.y-mo.rise*e2).toFixed(1)); mo.e.setAttribute('opacity',interp(u,[0,.2,.7,1],[0,.75,.35,0]).toFixed(3)); }
+    }
+    var lastT=performance.now();
+    function tick(now){ var dt=Math.min(.064,(now-lastT)/1000); lastT=now;
+      if(visible&&!RMr){ clock+=dt;
+        if(!started&&clock>.5){ started=true; play('throwStory'); next=clock+8.4+.6; }
+        if(started&&playing.filter(function(p){return p.n!=='startle';}).length===0&&clock>=next){ schedule(); var cur=playing[playing.length-1]; next=clock+MOVES[cur.n].dur+.5+Math.random()*1.5; }
+        draw(); }
+      requestAnimationFrame(tick); }
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; }).observe(host); else visible=true;
+    draw(); requestAnimationFrame(tick);
+  })();
+
 })();
 </script>
 </body>
